@@ -5,6 +5,8 @@
 //// @check https://judge.yosupo.jp/problem/matrix_det no_macro check_det
 //// @check https://judge.yosupo.jp/problem/number_of_subsequences include check_subseq
 //// @check https://judge.yosupo.jp/problem/number_of_subsequences no_macro check_subseq
+//// @check https://judge.yosupo.jp/problem/many_aplusb include check_crt
+//// @check https://judge.yosupo.jp/problem/many_aplusb no_macro check_crt
 //// ! include
 #include <bits/stdc++.h>
 using namespace std;
@@ -26,17 +28,17 @@ struct mint {
         v = x;
     }
     mint& operator+=(const mint& o) {
-        v += o.v;
-        if (v >= MOD) v -= MOD;
+        ll sum = (ll)v + o.v;
+        v = sum >= MOD ? sum - MOD : sum;
         return *this;
     }
     mint& operator-=(const mint& o) {
-        v -= o.v;
-        if (v < 0) v += MOD;
+        ll diff = (ll)v - o.v;
+        v = diff < 0 ? diff + MOD : diff;
         return *this;
     }
     mint& operator*=(const mint& o) {
-        v = ll(v) * o.v % MOD;
+        v = (ll)v * o.v % MOD;
         return *this;
     }
     mint& operator/=(const mint& o) {
@@ -118,6 +120,7 @@ struct Comb {
     }
 
     //// expl 重複組合せ nHr
+    //// text n > 0, r >= 0 のとき n+r-1 が前計算上限以下であること
     //// comp O(1)
     T H(int n, int r) const {
         if (n <= 0 || r < 0) return (n | r) == 0;
@@ -176,5 +179,25 @@ signed main() {
         last[a] = prev;
     }
     cout << (dp - T(1)).v << '\n';
+}
+//// end
+//// ! check_crt
+signed main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    // gcd(100000,100002)=2。lcm は入力の和の最大値より大きい。
+    using P = mint<100000>;
+    using Q = mint<100002>;
+    assert(crt(P(0), Q(1)) == -1);
+    assert(crt(mint<5>(-1), mint<7>(1)) == 29);
+    using Large = mint<2000000000>;
+    assert((Large(-1) + Large(-1)).v == 1999999998);
+    int t;
+    cin >> t;
+    while (t--) {
+        ll a, b;
+        cin >> a >> b;
+        cout << crt(P(a) + P(b), Q(a) + Q(b)) << '\n';
+    }
 }
 //// end
