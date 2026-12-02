@@ -84,8 +84,11 @@ def verify_file(path: Path) -> None:
                     first_line = output_file.read_text().splitlines()[0]
                     output_file.write_text(first_line + "\n")
 
+            test_command = ["oj", "test", "-d", str(tests), "-c", str(executable)]
+            if relative == "src/Matrix.cpp" and url == "https://judge.yosupo.jp/problem/matrix_product":
+                test_command += ["-t", "10"]
             subprocess.run(
-                ["oj", "test", "-d", str(tests), "-c", str(executable)],
+                test_command,
                 check=True,
                 timeout=120,
             )

@@ -1,8 +1,8 @@
 //// @url https://github.com/ei2332/Library_Cpp/blob/main/src/Matrix.cpp
 //// @name Matrix
 //// @expl 正方行列の積と列ベクトルとの積
-//// @check https://onlinejudge.u-aizu.ac.jp/courses/lesson/1/ITP1/7/ITP1_7_D include check_matrix
-//// @check https://onlinejudge.u-aizu.ac.jp/courses/lesson/1/ITP1/6/ITP1_6_D include check_vector
+//// @check https://judge.yosupo.jp/problem/matrix_product include check_input check_matrix check_output
+//// @check https://judge.yosupo.jp/problem/matrix_product include check_input check_vector check_output
 //// ! include
 #include <bits/stdc++.h>
 using namespace std;
@@ -43,36 +43,46 @@ struct Matrix {
     }
 };
 
-//// ! check_matrix
+//// ! check_input
 signed main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
     int h, k, w;
     cin >> h >> k >> w;
-    // 検証問題の長方形行列を零埋めし、正方行列の積として計算する。
+    // 長方形入力を零埋めする。本体のAPIは正方行列のみ。
     int n = max({h, k, w});
-    Matrix a(n), b(n);
+    Matrix lo(n), hi(n), b(n), c(n);
+    constexpr int BASE = 1 << 15, MOD = 998244353;
+    // n<=1024なので各積の和は1024*(BASE-1)*(MOD-1)<2^63。
+    // Aを2桁に分割し、整数の積を使って公式のmod付き出力を求める。
     for (int i = 0; i < h; i++)
-        for (int j = 0; j < k; j++) cin >> a.d[i][j];
+        for (int j = 0; j < k; j++) {
+            int x;
+            cin >> x;
+            lo.d[i][j] = x % BASE;
+            hi.d[i][j] = x / BASE;
+        }
     for (int i = 0; i < k; i++)
         for (int j = 0; j < w; j++) cin >> b.d[i][j];
-    Matrix c = a.mul(b);
+//// end
+//// ! check_matrix
+    Matrix low = lo.mul(b), high = hi.mul(b);
+    for (int i = 0; i < h; i++)
+        for (int j = 0; j < w; j++) c.d[i][j] = (low.d[i][j] % MOD + high.d[i][j] % MOD * BASE) % MOD;
+//// end
+//// ! check_vector
+    // Bの各列に対しvector版を実行し、同じ公式出力に照合する。
+    for (int j = 0; j < w; j++) {
+        vector<Matrix::T> v(n);
+        for (int i = 0; i < k; i++) v[i] = b.d[i][j];
+        auto low = lo.mul(v), high = hi.mul(v);
+        for (int i = 0; i < h; i++) c.d[i][j] = (low[i] % MOD + high[i] % MOD * BASE) % MOD;
+    }
+//// end
+//// ! check_output
     for (int i = 0; i < h; i++) {
         for (int j = 0; j < w; j++) cout << (j ? " " : "") << c.d[i][j];
         cout << '\n';
     }
-}
-//// end
-
-//// ! check_vector
-signed main() {
-    int h, w;
-    cin >> h >> w;
-    int n = max(h, w);
-    Matrix a(n);
-    vector<Matrix::T> b(n);
-    for (int i = 0; i < h; i++)
-        for (int j = 0; j < w; j++) cin >> a.d[i][j];
-    for (int i = 0; i < w; i++) cin >> b[i];
-    auto c = a.mul(b);
-    for (int i = 0; i < h; i++) cout << c[i] << '\n';
 }
 //// end
