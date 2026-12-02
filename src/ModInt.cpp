@@ -185,13 +185,12 @@ signed main() {
 signed main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    // gcd(100000,100002)=2。lcm は入力の和の最大値より大きい。
-    using P = mint<100000>;
-    using Q = mint<100002>;
+    // gcd は 2、lcm は 2*10^18 + 2*10^9 なので最大の和 2*10^18 も復元できる。
+    using P = mint<2'000'000'000>;
+    using Q = mint<2'000'000'002>;
     assert(crt(P(0), Q(1)) == -1);
     assert(crt(mint<5>(-1), mint<7>(1)) == 29);
-    using Large = mint<2000000000>;
-    assert((Large(-1) + Large(-1)).v == 1999999998);
+    assert((P(-1) + P(-1)).v == 1'999'999'998);
     int t;
     cin >> t;
     while (t--) {
