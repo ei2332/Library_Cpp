@@ -157,17 +157,17 @@ html,body{background:white!important}#screen{display:none!important}
 <div class="code-row" data-no="9" id="lib3-line-9"><span class="num">9</span><code style="padding-left:10ch;text-indent:-2ch">v = x;</code></div>
 <div class="code-row" data-no="10" id="lib3-line-10"><span class="num">10</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
 <div class="code-row" data-no="11" id="lib3-line-11"><span class="num">11</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>+=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="12" id="lib3-line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">v += o.v;</code></div>
-<div class="code-row" data-no="13" id="lib3-line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (v &gt;= MOD) v -= MOD;</code></div>
+<div class="code-row" data-no="12" id="lib3-line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">ll sum = (ll)v + o.v;</code></div>
+<div class="code-row" data-no="13" id="lib3-line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch">v = sum &gt;= MOD ? sum - MOD : sum;</code></div>
 <div class="code-row" data-no="14" id="lib3-line-14"><span class="num">14</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
 <div class="code-row" data-no="15" id="lib3-line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
 <div class="code-row" data-no="16" id="lib3-line-16"><span class="num">16</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>-=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="17" id="lib3-line-17"><span class="num">17</span><code style="padding-left:10ch;text-indent:-2ch">v -= o.v;</code></div>
-<div class="code-row" data-no="18" id="lib3-line-18"><span class="num">18</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (v &lt; <span class="literal">0</span>) v += MOD;</code></div>
+<div class="code-row" data-no="17" id="lib3-line-17"><span class="num">17</span><code style="padding-left:10ch;text-indent:-2ch">ll diff = (ll)v - o.v;</code></div>
+<div class="code-row" data-no="18" id="lib3-line-18"><span class="num">18</span><code style="padding-left:10ch;text-indent:-2ch">v = diff &lt; <span class="literal">0</span> ? diff + MOD : diff;</code></div>
 <div class="code-row" data-no="19" id="lib3-line-19"><span class="num">19</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
 <div class="code-row" data-no="20" id="lib3-line-20"><span class="num">20</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
 <div class="code-row" data-no="21" id="lib3-line-21"><span class="num">21</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>*=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="22" id="lib3-line-22"><span class="num">22</span><code style="padding-left:10ch;text-indent:-2ch">v = ll(v) * o.v % MOD;</code></div>
+<div class="code-row" data-no="22" id="lib3-line-22"><span class="num">22</span><code style="padding-left:10ch;text-indent:-2ch">v = (ll)v * o.v % MOD;</code></div>
 <div class="code-row" data-no="23" id="lib3-line-23"><span class="num">23</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
 <div class="code-row" data-no="24" id="lib3-line-24"><span class="num">24</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
 <div class="code-row" data-no="25" id="lib3-line-25"><span class="num">25</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>/=(<span class="kw">const</span> mint&amp; o) {</code></div>
@@ -239,7 +239,7 @@ html,body{background:white!important}#screen{display:none!important}
 <section class="note"><div class="target"><a class="ref" href="#lib3-line-67">67</a><code>Comb(<span class="kw">int</span> n) : fact(n + <span class="literal">1</span>), ifact(n + <span class="literal">1</span>) {</code></div><div class="description"><p class="meta comp">計算量 O(N + log MOD)</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#lib3-line-73">73</a><code>T C(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">組合せ nCr</p><p class="meta comp">計算量 O(1)</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#lib3-line-77">77</a><code>T P(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">順列 nPr</p><p class="meta comp">計算量 O(1)</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#lib3-line-81">81</a><code>T H(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">重複組合せ nHr</p><p class="meta comp">計算量 O(1)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#lib3-line-81">81</a><code>T H(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">重複組合せ nHr</p><p class="meta text">n &gt; 0, r &gt;= 0 のとき n+r-1 が前計算上限以下であること</p><p class="meta comp">計算量 O(1)</p></div></section>
 </section>
 <section class="library-source">
 <header class="intro"><h1>SCC</h1><p>強連結成分分解（Kosaraju法）</p></header>
