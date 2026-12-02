@@ -63,7 +63,7 @@ html,body{background:white!important}#screen{display:none!important}
 .kw,.literal,.str,.comment{color:inherit}
 }
 </style></head>
-<body><div id="source" hidden><header class="intro"><h1>SCC</h1><p>強連結成分分解（Kosaraju法）</p></header>
+<body><div id="source" hidden><header class="intro"><h1>SCC</h1><p>強連結成分分解（Kosaraju法）と2-SAT</p></header>
 <div class="code-row" data-no="1" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> SCC {</code></div>
 <div class="code-row" data-no="2" id="line-2"><span class="num">2</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;vector&lt;<span class="kw">int</span>&gt;&gt; g, rg;</code></div>
 <div class="code-row" data-no="3" id="line-3"><span class="num">3</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; id, order;</code></div>
@@ -77,29 +77,64 @@ html,body{background:white!important}#screen{display:none!important}
 <div class="code-row" data-no="11" id="line-11"><span class="num">11</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
 <div class="code-row" data-no="12" id="line-12"><span class="num">12</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">void</span> dfs1(<span class="kw">int</span> v) {</code></div>
 <div class="code-row" data-no="13" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch">id[v] = -<span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="14" id="line-14"><span class="num">14</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> u : g[v]) <span class="kw">if</span> (id[u] == <span class="literal">0</span>) dfs1(u);</code></div>
-<div class="code-row" data-no="15" id="line-15"><span class="num">15</span><code style="padding-left:10ch;text-indent:-2ch">order.push_back(v);</code></div>
-<div class="code-row" data-no="16" id="line-16"><span class="num">16</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="17" id="line-17"><span class="num">17</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="18" id="line-18"><span class="num">18</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">void</span> dfs2(<span class="kw">int</span> v, <span class="kw">int</span> k) {</code></div>
-<div class="code-row" data-no="19" id="line-19"><span class="num">19</span><code style="padding-left:10ch;text-indent:-2ch">id[v] = k;</code></div>
-<div class="code-row" data-no="20" id="line-20"><span class="num">20</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> u : rg[v]) <span class="kw">if</span> (id[u] == -<span class="literal">1</span>) dfs2(u, k);</code></div>
-<div class="code-row" data-no="21" id="line-21"><span class="num">21</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="22" id="line-22"><span class="num">22</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> build() {</code></div>
-<div class="code-row" data-no="23" id="line-23"><span class="num">23</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> n = g.size();</code></div>
-<div class="code-row" data-no="24" id="line-24"><span class="num">24</span><code style="padding-left:10ch;text-indent:-2ch">id.assign(n, <span class="literal">0</span>);</code></div>
-<div class="code-row" data-no="25" id="line-25"><span class="num">25</span><code style="padding-left:10ch;text-indent:-2ch">order.clear();</code></div>
-<div class="code-row" data-no="26" id="line-26"><span class="num">26</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> v = <span class="literal">0</span>; v &lt; n; v++) <span class="kw">if</span> (id[v] == <span class="literal">0</span>) dfs1(v);</code></div>
-<div class="code-row" data-no="27" id="line-27"><span class="num">27</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> k = <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="28" id="line-28"><span class="num">28</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = n - <span class="literal">1</span>; i &gt;= <span class="literal">0</span>; i--) {</code></div>
-<div class="code-row" data-no="29" id="line-29"><span class="num">29</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> v = order[i];</code></div>
-<div class="code-row" data-no="30" id="line-30"><span class="num">30</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (id[v] == -<span class="literal">1</span>) dfs2(v, k++);</code></div>
-<div class="code-row" data-no="31" id="line-31"><span class="num">31</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="32" id="line-32"><span class="num">32</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> k;</code></div>
-<div class="code-row" data-no="33" id="line-33"><span class="num">33</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="34" id="line-34"><span class="num">34</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
+<div class="code-row" data-no="14" id="line-14"><span class="num">14</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> u : g[v])</code></div>
+<div class="code-row" data-no="15" id="line-15"><span class="num">15</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (id[u] == <span class="literal">0</span>) dfs1(u);</code></div>
+<div class="code-row" data-no="16" id="line-16"><span class="num">16</span><code style="padding-left:10ch;text-indent:-2ch">order.push_back(v);</code></div>
+<div class="code-row" data-no="17" id="line-17"><span class="num">17</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="18" id="line-18"><span class="num">18</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
+<div class="code-row" data-no="19" id="line-19"><span class="num">19</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">void</span> dfs2(<span class="kw">int</span> v, <span class="kw">int</span> k) {</code></div>
+<div class="code-row" data-no="20" id="line-20"><span class="num">20</span><code style="padding-left:10ch;text-indent:-2ch">id[v] = k;</code></div>
+<div class="code-row" data-no="21" id="line-21"><span class="num">21</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> u : rg[v])</code></div>
+<div class="code-row" data-no="22" id="line-22"><span class="num">22</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (id[u] == -<span class="literal">1</span>) dfs2(u, k);</code></div>
+<div class="code-row" data-no="23" id="line-23"><span class="num">23</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="24" id="line-24"><span class="num">24</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> build() {</code></div>
+<div class="code-row" data-no="25" id="line-25"><span class="num">25</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> n = g.size();</code></div>
+<div class="code-row" data-no="26" id="line-26"><span class="num">26</span><code style="padding-left:10ch;text-indent:-2ch">id.assign(n, <span class="literal">0</span>);</code></div>
+<div class="code-row" data-no="27" id="line-27"><span class="num">27</span><code style="padding-left:10ch;text-indent:-2ch">order.clear();</code></div>
+<div class="code-row" data-no="28" id="line-28"><span class="num">28</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> v = <span class="literal">0</span>; v &lt; n; v++)</code></div>
+<div class="code-row" data-no="29" id="line-29"><span class="num">29</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (id[v] == <span class="literal">0</span>) dfs1(v);</code></div>
+<div class="code-row" data-no="30" id="line-30"><span class="num">30</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> k = <span class="literal">0</span>;</code></div>
+<div class="code-row" data-no="31" id="line-31"><span class="num">31</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = n - <span class="literal">1</span>; i &gt;= <span class="literal">0</span>; i--) {</code></div>
+<div class="code-row" data-no="32" id="line-32"><span class="num">32</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> v = order[i];</code></div>
+<div class="code-row" data-no="33" id="line-33"><span class="num">33</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (id[v] == -<span class="literal">1</span>) dfs2(v, k++);</code></div>
+<div class="code-row" data-no="34" id="line-34"><span class="num">34</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="35" id="line-35"><span class="num">35</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> k;</code></div>
+<div class="code-row" data-no="36" id="line-36"><span class="num">36</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="37" id="line-37"><span class="num">37</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
+<div class="code-row shaded" data-no="38" id="line-38"><span class="num">38</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> two_sat {</code></div>
+<div class="code-row shaded" data-no="39" id="line-39"><span class="num">39</span><code style="padding-left:6ch;text-indent:-2ch">SCC scc;</code></div>
+<div class="code-row shaded" data-no="40" id="line-40"><span class="num">40</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> n;</code></div>
+<div class="code-row shaded" data-no="41" id="line-41"><span class="num">41</span><code style="padding-left:6ch;text-indent:-2ch">two_sat(<span class="kw">int</span> n) : scc(<span class="literal">2</span> * n), n(n) {}</code></div>
+<div class="code-row shaded" data-no="42" id="line-42"><span class="num">42</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">void</span> add(<span class="kw">int</span> i, <span class="kw">int</span> j, <span class="kw">int</span> mask = <span class="literal">7</span>) {</code></div>
+<div class="code-row shaded" data-no="43" id="line-43"><span class="num">43</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> k = <span class="literal">0</span>; k &lt; <span class="literal">4</span>; k++) {</code></div>
+<div class="code-row shaded" data-no="44" id="line-44"><span class="num">44</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (mask &lt;&lt; k &amp; <span class="literal">8</span>) <span class="kw">continue</span>;</code></div>
+<div class="code-row shaded" data-no="45" id="line-45"><span class="num">45</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
+<div class="code-row shaded" data-no="46" id="line-46"><span class="num">46</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> a = k &gt;&gt; <span class="literal">1</span>, b = k &amp; <span class="literal">1</span>;</code></div>
+<div class="code-row shaded" data-no="47" id="line-47"><span class="num">47</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> u = <span class="literal">2</span> * i + (a ^ <span class="literal">1</span>);</code></div>
+<div class="code-row shaded" data-no="48" id="line-48"><span class="num">48</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> v = <span class="literal">2</span> * j + b;</code></div>
+<div class="code-row shaded" data-no="49" id="line-49"><span class="num">49</span><code style="padding-left:14ch;text-indent:-2ch">scc.add_edge(u, v);</code></div>
+<div class="code-row shaded" data-no="50" id="line-50"><span class="num">50</span><code style="padding-left:14ch;text-indent:-2ch">scc.add_edge(v ^ <span class="literal">1</span>, u ^ <span class="literal">1</span>);</code></div>
+<div class="code-row shaded" data-no="51" id="line-51"><span class="num">51</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="52" id="line-52"><span class="num">52</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="53" id="line-53"><span class="num">53</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> isAble() {</code></div>
+<div class="code-row shaded" data-no="54" id="line-54"><span class="num">54</span><code style="padding-left:10ch;text-indent:-2ch">scc.build();</code></div>
+<div class="code-row shaded" data-no="55" id="line-55"><span class="num">55</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; n; i++)</code></div>
+<div class="code-row shaded" data-no="56" id="line-56"><span class="num">56</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (scc.id[<span class="literal">2</span> * i] == scc.id[<span class="literal">2</span> * i + <span class="literal">1</span>]) <span class="kw">return</span> <span class="kw">false</span>;</code></div>
+<div class="code-row shaded" data-no="57" id="line-57"><span class="num">57</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> <span class="kw">true</span>;</code></div>
+<div class="code-row shaded" data-no="58" id="line-58"><span class="num">58</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="59" id="line-59"><span class="num">59</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">bool</span>&gt; example() {</code></div>
+<div class="code-row shaded" data-no="60" id="line-60"><span class="num">60</span><code style="padding-left:10ch;text-indent:-2ch">vector&lt;<span class="kw">bool</span>&gt; r(n);</code></div>
+<div class="code-row shaded" data-no="61" id="line-61"><span class="num">61</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; n; i++) r[i] = scc.id[<span class="literal">2</span> * i] &gt; scc.id[<span class="literal">2</span> * i + <span class="literal">1</span>];</code></div>
+<div class="code-row shaded" data-no="62" id="line-62"><span class="num">62</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> r;</code></div>
+<div class="code-row shaded" data-no="63" id="line-63"><span class="num">63</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="64" id="line-64"><span class="num">64</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
 <div class="note-start"><h2>説明</h2></div>
-<section class="note"><div class="target"><a class="ref" href="#line-22">22</a><code><span class="kw">int</span> build() {</code></div><div class="description"><p class="meta expl">成分数を返す。idはトポロジカル順に付与</p><p class="meta comp">計算量 O(N+M)</p></div></section></div>
+<section class="note"><div class="target"><a class="ref" href="#line-24">24</a><code><span class="kw">int</span> build() {</code></div><div class="description"><p class="meta expl">成分数を返す。idはトポロジカル順に付与</p><p class="meta comp">計算量 O(N+M)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-38">38</a><code><span class="kw">struct</span> two_sat {</code></div><div class="description"><p class="meta text">Nは変数数、Mは追加した制約数。</p><p class="meta text">頂点はx[0],¬x[0],x[1],¬x[1],...の順。</p><p class="meta text">maskは入力00,01,10,11の出力を上位bitから並べる。</p><p class="meta text">OR=7、AND=1、XOR=6、XNOR=9、含意=13。</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-41">41</a><code>two_sat(<span class="kw">int</span> n) : scc(<span class="literal">2</span> * n), n(n) {}</code></div><div class="description"><p class="meta expl">n個の変数を持つ2-SATを初期化する。</p><p class="meta comp">計算量 O(N)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-42">42</a><code><span class="kw">void</span> add(<span class="kw">int</span> i, <span class="kw">int</span> j, <span class="kw">int</span> mask = <span class="literal">7</span>) {</code></div><div class="description"><p class="meta expl">変数i,jに対して、maskで指定する2入力論理関数が真となる制約を追加する。</p><p class="meta comp">計算量 償却O(1)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-53">53</a><code><span class="kw">bool</span> isAble() {</code></div><div class="description"><p class="meta expl">追加済みの全制約を同時に満たせるか判定する。</p><p class="meta comp">計算量 O(N+M)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-59">59</a><code>vector&lt;<span class="kw">bool</span>&gt; example() {</code></div><div class="description"><p class="meta expl">最後の制約追加後にisAble()がtrueを返した場合の解を一つ返す。</p><p class="meta comp">計算量 O(N)</p></div></section></div>
 <main id="screen"><div class="screen-layout"><article class="screen-code"></article>
 <aside class="screen-notes" aria-label="説明"></aside></div></main>
 <div id="print-pages" aria-hidden="true"></div><script>
