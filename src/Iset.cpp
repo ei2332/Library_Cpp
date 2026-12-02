@@ -17,7 +17,7 @@ using namespace std;
 #endif
 //// end
 template <typename T, typename S = null_type>
-//// text less<T>をless_equal<T>にするとmultiset,multimapになる
+//// text 重複キーはpair<値,一意ID>で区別する。比較には狭義弱順序を満たすlessを用いる。
 struct Iset : tree<T, S, less<T>, rb_tree_tag, tree_order_statistics_node_update> {
     using base = tree<T, S, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
     using base::base;
@@ -28,8 +28,8 @@ struct Iset : tree<T, S, less<T>, rb_tree_tag, tree_order_statistics_node_update
     //// comp O(log N)
     size_t rank(const T& x) { return this->order_of_key(x); }
 };
-//// expl 値を持つ順序統計付き連想配列
 template <typename T, typename S>
+//// expl 値を持つ順序統計付き連想配列
 using Imap = Iset<T, S>;
 //// ! check_set
 signed main() {

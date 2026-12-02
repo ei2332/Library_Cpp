@@ -20,6 +20,9 @@ body{background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,'Yu
 #screen{max-width:1480px;margin:26px auto 60px;padding:0 20px}
 .screen-layout{display:grid;grid-template-columns:minmax(0,65fr) minmax(310px,35fr);align-items:start;background:white;border:1px solid #dce2e9;border-radius:8px;box-shadow:0 7px 28px #26384d0b}
 .screen-code{min-width:0;padding:24px 27px 38px}
+.code-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.copy-code{border:1px solid var(--rule);border-radius:4px;background:white;color:var(--ink);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.copy-code:hover{background:#eef3f8}.copy-code:focus-visible{outline:2px solid #245c88;outline-offset:2px}
 .screen-notes{position:sticky;top:12px;overflow-y:auto;max-height:calc(100vh - 24px);min-width:0;padding:23px 25px 28px;border-left:1px solid var(--rule)}
 .intro{margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
 .intro h1{font-size:24px;line-height:1.25;margin:0 0 7px}
@@ -84,6 +87,29 @@ const source=document.querySelector('#source');
 const groups=Array.from(source.querySelectorAll(':scope > .library-source'));
 if(!groups.length) groups.push(source);
 const blocks=[];
+async function copyCode(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Clipboard access can be denied even in a secure context.
+        }
+    }
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.appendChild(field);
+    try {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        if (active && active.focus) active.focus();
+    }
+}
 screen.replaceChildren();
 groups.forEach((group,index)=>{
 if(index){
@@ -99,6 +125,29 @@ const copy=block.cloneNode(true);
 (block.classList.contains('note')||block.classList.contains('note-start')?notes:code).appendChild(copy);
 }
 screen.appendChild(layout);
+const actions = document.createElement('div');
+actions.className = 'code-actions';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'copy-code';
+button.textContent = 'コピー';
+button.setAttribute('aria-label', group.querySelector('h1').textContent + 'のコードをコピー');
+button.setAttribute('aria-live', 'polite');
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const text = Array.from(group.querySelectorAll('.code-row'), row => row.dataset.code).join('\n');
+        await copyCode(text + '\n');
+        button.textContent = 'コピーしました';
+    } catch (error) {
+        button.textContent = 'コピー失敗';
+    } finally {
+        button.disabled = false;
+        window.setTimeout(() => { button.textContent = 'コピー'; }, 1800);
+    }
+});
+actions.appendChild(button);
+code.insertBefore(actions, code.querySelector('.code-row'));
 });
 function buildPrint(){
 pages.replaceChildren();
@@ -179,7 +228,7 @@ def render(name, description, items, shaded_scopes):
         # Preserve the original indentation, with a half-indent on wrapped lines.
         spacing = f'padding-left:{indent+2}ch;text-indent:-2ch'
         cls = ' shaded' if shaded else ''
-        blocks.append(f'<div class="code-row{cls}" data-no="{number}" id="line-{number}">'
+        blocks.append(f'<div class="code-row{cls}" data-no="{number}" data-code="{escape(value, quote=True)}" id="line-{number}">'
                       f'<span class="num">{number}</span><code style="{spacing}">{highlight(line)}</code></div>')
         if pending:
             note = [f'<section class="note"><div class="target"><a class="ref" href="#line-{number}">{number}</a>'

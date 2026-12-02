@@ -1,13 +1,14 @@
 //// @url https://github.com/ei2332/Library_Cpp/blob/main/src/prime.cpp
 //// @name Prime
 //// @expl SPF、64bit素数判定（Miller-Rabin法）、素因数分解（Pollard Rho法）
+//// @shade spf
 //// @shade spf_boost
 //// @check https://judge.yosupo.jp/problem/primality_test include check_primality
 //// @check https://judge.yosupo.jp/problem/primality_test no_macro check_primality
 //// @check https://judge.yosupo.jp/problem/factorize no_macro check_factorize
-//// @check https://judge.yosupo.jp/problem/factorize include spf_boost check_factorize
-//// @check https://atcoder.jp/contests/abc084/tasks/abc084_d include check_spf
-//// @check https://atcoder.jp/contests/abc084/tasks/abc084_d no_macro check_spf
+//// @check https://judge.yosupo.jp/problem/factorize include spf spf_boost check_factorize
+//// @check https://atcoder.jp/contests/abc084/tasks/abc084_d include spf check_spf
+//// @check https://atcoder.jp/contests/abc084/tasks/abc084_d no_macro spf check_spf
 //// ! include
 #include <bits/stdc++.h>
 using namespace std;
@@ -50,6 +51,7 @@ bool isprime(ll n) {
     return true;
 }
 
+//// ! spf
 //// expl 最小素因数表と素数列をO(N)で構築する
 //// comp O(N)
 struct SPF {
@@ -73,6 +75,8 @@ struct SPF {
     }
 };
 
+//// end
+
 //// expl 合成数nの非自明な約数を1つ返す
 ll rho(ll n) {
     if (1 - n % 2) return 2;
@@ -89,6 +93,7 @@ ll rho(ll n) {
 }
 
 //// ! spf_boost
+//// text spf_boostを使う場合はspfスコープも有効にする。
 SPF _spf(1000000);
 //// end
 

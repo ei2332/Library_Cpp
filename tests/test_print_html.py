@@ -2,6 +2,7 @@
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -108,16 +109,54 @@ class HtmlTests(unittest.TestCase):
         source = (PARSER.parents[1] / "src" / "prime.cpp").read_text(encoding="utf-8")
         self.assertNotIn("PRIME_SPF_BOOST", source)
         basic = cli(source, "-s", "include")
-        boosted = cli(source, "-s", "include", "-s", "spf_boost")
+        boosted = cli(source, "-s", "include", "-s", "spf", "-s", "spf_boost")
         html = cli(source, "--html")
         for result in (basic, boosted, html):
             self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn("SPF _spf", basic.stdout)
+        self.assertNotIn("struct SPF", basic.stdout)
+        self.assertIn("struct SPF", boosted.stdout)
         self.assertIn("SPF _spf", boosted.stdout)
         self.assertIn("_spf.fact(n, r);", boosted.stdout)
         self.assertNotIn("_spf.fact(n, r);", basic.stdout)
         self.assertIn("code-row shaded", html.stdout)
         self.assertIn("_spf", html.stdout)
+
+    def test_modint_extensions_are_optional_and_shaded(self):
+        source = (PARSER.parents[1] / "src" / "ModInt.cpp").read_text(encoding="utf-8")
+        basic = cli(source, "-s", "include")
+        extended = cli(source, "-s", "include", "-s", "crt", "-s", "comb")
+        html = cli(source, "--html")
+        for result in (basic, extended, html):
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("ll crt(", basic.stdout)
+        self.assertNotIn("struct Comb", basic.stdout)
+        self.assertIn("ll crt(", extended.stdout)
+        self.assertIn("struct Comb", extended.stdout)
+        self.assertIn("code-row shaded", html.stdout)
+        self.assertRegex(html.stdout, r'<section class="note"><div class="target">.*?<code>ll crt\(')
+
+    def test_copy_retains_indentation_and_escapes_source(self):
+        source = '//// @name Copy\nstruct X {\n    string s = "<&";\n};\n'
+        html = cli(source, "--html")
+        self.assertEqual(html.returncode, 0, html.stderr)
+        self.assertIn('data-code="    string s = &quot;&lt;&amp;&quot;;"', html.stdout)
+        self.assertIn("navigator.clipboard.writeText(text)", html.stdout)
+        self.assertIn("row.dataset.code", html.stdout)
+
+    def test_all_excludes_base_and_debug_but_index_keeps_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(PARSER.parent / "build_site.py"), "--output", directory],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            all_html = (Path(directory) / "all.html").read_text(encoding="utf-8")
+            index = (Path(directory) / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("<h1>base</h1>", all_html)
+            self.assertNotIn("<h1>debug</h1>", all_html)
+            self.assertIn('href="lib/base.html"', index)
+            self.assertIn('href="lib/debug.html"', index)
 
     def test_cpp_legacy_outputs(self):
         r = cli(SOURCE, "-s", "include")
