@@ -8,6 +8,9 @@ body{background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,'Yu
 #screen{max-width:1480px;margin:26px auto 60px;padding:0 20px}
 .screen-layout{display:grid;grid-template-columns:minmax(0,65fr) minmax(310px,35fr);align-items:start;background:white;border:1px solid #dce2e9;border-radius:8px;box-shadow:0 7px 28px #26384d0b}
 .screen-code{min-width:0;padding:24px 27px 38px}
+.code-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.copy-code{border:1px solid var(--rule);border-radius:4px;background:white;color:var(--ink);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.copy-code:hover{background:#eef3f8}.copy-code:focus-visible{outline:2px solid #245c88;outline-offset:2px}
 .screen-notes{position:sticky;top:12px;overflow-y:auto;max-height:calc(100vh - 24px);min-width:0;padding:23px 25px 28px;border-left:1px solid var(--rule)}
 .intro{margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
 .intro h1{font-size:24px;line-height:1.25;margin:0 0 7px}
@@ -64,100 +67,101 @@ html,body{background:white!important}#screen{display:none!important}
 }
 </style></head>
 <body><div id="source" hidden><header class="intro"><h1>ModInt</h1><p>固定法の剰余整数、CRT、組合せ計算</p></header>
-<div class="code-row" data-no="1" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> ll = <span class="kw">long</span> <span class="kw">long</span>;</code></div>
-<div class="code-row" data-no="2" id="line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="3" id="line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">int</span> MOD&gt;</code></div>
-<div class="code-row" data-no="4" id="line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> mint {</code></div>
-<div class="code-row" data-no="5" id="line-5"><span class="num">5</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> v;</code></div>
-<div class="code-row" data-no="6" id="line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch">mint(ll x = <span class="literal">0</span>) {</code></div>
-<div class="code-row" data-no="7" id="line-7"><span class="num">7</span><code style="padding-left:10ch;text-indent:-2ch">x %= MOD;</code></div>
-<div class="code-row" data-no="8" id="line-8"><span class="num">8</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (x &lt; <span class="literal">0</span>) x += MOD;</code></div>
-<div class="code-row" data-no="9" id="line-9"><span class="num">9</span><code style="padding-left:10ch;text-indent:-2ch">v = x;</code></div>
-<div class="code-row" data-no="10" id="line-10"><span class="num">10</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="11" id="line-11"><span class="num">11</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>+=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="12" id="line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">ll sum = (ll)v + o.v;</code></div>
-<div class="code-row" data-no="13" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch">v = sum &gt;= MOD ? sum - MOD : sum;</code></div>
-<div class="code-row" data-no="14" id="line-14"><span class="num">14</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
-<div class="code-row" data-no="15" id="line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="16" id="line-16"><span class="num">16</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>-=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="17" id="line-17"><span class="num">17</span><code style="padding-left:10ch;text-indent:-2ch">ll diff = (ll)v - o.v;</code></div>
-<div class="code-row" data-no="18" id="line-18"><span class="num">18</span><code style="padding-left:10ch;text-indent:-2ch">v = diff &lt; <span class="literal">0</span> ? diff + MOD : diff;</code></div>
-<div class="code-row" data-no="19" id="line-19"><span class="num">19</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
-<div class="code-row" data-no="20" id="line-20"><span class="num">20</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="21" id="line-21"><span class="num">21</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>*=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="22" id="line-22"><span class="num">22</span><code style="padding-left:10ch;text-indent:-2ch">v = (ll)v * o.v % MOD;</code></div>
-<div class="code-row" data-no="23" id="line-23"><span class="num">23</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
-<div class="code-row" data-no="24" id="line-24"><span class="num">24</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="25" id="line-25"><span class="num">25</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>/=(<span class="kw">const</span> mint&amp; o) {</code></div>
-<div class="code-row" data-no="26" id="line-26"><span class="num">26</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">auto</span> [g, x] = o.inv_gcd();</code></div>
-<div class="code-row" data-no="27" id="line-27"><span class="num">27</span><code style="padding-left:10ch;text-indent:-2ch">assert(g == <span class="literal">1</span>);</code></div>
-<div class="code-row" data-no="28" id="line-28"><span class="num">28</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this *= x;</code></div>
-<div class="code-row" data-no="29" id="line-29"><span class="num">29</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="30" id="line-30"><span class="num">30</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>+(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a += b; }</code></div>
-<div class="code-row" data-no="31" id="line-31"><span class="num">31</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>-(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a -= b; }</code></div>
-<div class="code-row" data-no="32" id="line-32"><span class="num">32</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>*(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a *= b; }</code></div>
-<div class="code-row" data-no="33" id="line-33"><span class="num">33</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>/(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a /= b; }</code></div>
-<div class="code-row" data-no="34" id="line-34"><span class="num">34</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> <span class="kw">operator</span>==(<span class="kw">const</span> mint&amp;) <span class="kw">const</span> = default;</code></div>
-<div class="code-row" data-no="35" id="line-35"><span class="num">35</span><code style="padding-left:6ch;text-indent:-2ch">mint pow(ll n) <span class="kw">const</span> {</code></div>
-<div class="code-row" data-no="36" id="line-36"><span class="num">36</span><code style="padding-left:10ch;text-indent:-2ch">mint x = *this, r = <span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="37" id="line-37"><span class="num">37</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (n) {</code></div>
-<div class="code-row" data-no="38" id="line-38"><span class="num">38</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (n &amp; <span class="literal">1</span>) r *= x;</code></div>
-<div class="code-row" data-no="39" id="line-39"><span class="num">39</span><code style="padding-left:14ch;text-indent:-2ch">x *= x;</code></div>
-<div class="code-row" data-no="40" id="line-40"><span class="num">40</span><code style="padding-left:14ch;text-indent:-2ch">n &gt;&gt;= <span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="41" id="line-41"><span class="num">41</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="42" id="line-42"><span class="num">42</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> r;</code></div>
-<div class="code-row" data-no="43" id="line-43"><span class="num">43</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="44" id="line-44"><span class="num">44</span><code style="padding-left:6ch;text-indent:-2ch">pair&lt;<span class="kw">int</span>, <span class="kw">int</span>&gt; inv_gcd() <span class="kw">const</span> {</code></div>
-<div class="code-row" data-no="45" id="line-45"><span class="num">45</span><code style="padding-left:10ch;text-indent:-2ch">ll a = MOD, b = v, x = <span class="literal">0</span>, y = <span class="literal">1</span>, q;</code></div>
-<div class="code-row" data-no="46" id="line-46"><span class="num">46</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (b) {</code></div>
-<div class="code-row" data-no="47" id="line-47"><span class="num">47</span><code style="padding-left:14ch;text-indent:-2ch">q = a / b;</code></div>
-<div class="code-row" data-no="48" id="line-48"><span class="num">48</span><code style="padding-left:14ch;text-indent:-2ch">swap(a -= q * b, b);</code></div>
-<div class="code-row" data-no="49" id="line-49"><span class="num">49</span><code style="padding-left:14ch;text-indent:-2ch">swap(x -= q * y, y);</code></div>
-<div class="code-row" data-no="50" id="line-50"><span class="num">50</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="51" id="line-51"><span class="num">51</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (x &lt; <span class="literal">0</span>) x += MOD / a;</code></div>
-<div class="code-row" data-no="52" id="line-52"><span class="num">52</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> {a, x};</code></div>
-<div class="code-row" data-no="53" id="line-53"><span class="num">53</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="54" id="line-54"><span class="num">54</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
-<div class="code-row" data-no="55" id="line-55"><span class="num">55</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">int</span> P, <span class="kw">int</span> Q&gt;</code></div>
-<div class="code-row" data-no="56" id="line-56"><span class="num">56</span><code style="padding-left:2ch;text-indent:-2ch">ll crt(mint&lt;P&gt; x, mint&lt;Q&gt; y) {</code></div>
-<div class="code-row" data-no="57" id="line-57"><span class="num">57</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">auto</span> [g, inv] = mint&lt;P&gt;(Q).inv_gcd();</code></div>
-<div class="code-row" data-no="58" id="line-58"><span class="num">58</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> d = x.v - y.v, p = P / g;</code></div>
-<div class="code-row" data-no="59" id="line-59"><span class="num">59</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> (d % g) <span class="kw">return</span> -<span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="60" id="line-60"><span class="num">60</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> t = d / g % p;</code></div>
-<div class="code-row" data-no="61" id="line-61"><span class="num">61</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> (t &lt; <span class="literal">0</span>) t += p;</code></div>
-<div class="code-row" data-no="62" id="line-62"><span class="num">62</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">return</span> y.v + ll(t) * inv % p * Q;</code></div>
-<div class="code-row" data-no="63" id="line-63"><span class="num">63</span><code style="padding-left:2ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="64" id="line-64"><span class="num">64</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> Comb {</code></div>
-<div class="code-row" data-no="65" id="line-65"><span class="num">65</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">using</span> T = mint&lt;<span class="literal">998244353</span>&gt;;</code></div>
-<div class="code-row" data-no="66" id="line-66"><span class="num">66</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;T&gt; fact, ifact;</code></div>
-<div class="code-row" data-no="67" id="line-67"><span class="num">67</span><code style="padding-left:6ch;text-indent:-2ch">Comb(<span class="kw">int</span> n) : fact(n + <span class="literal">1</span>), ifact(n + <span class="literal">1</span>) {</code></div>
-<div class="code-row" data-no="68" id="line-68"><span class="num">68</span><code style="padding-left:10ch;text-indent:-2ch">fact[<span class="literal">0</span>] = <span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="69" id="line-69"><span class="num">69</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">1</span>; i &lt;= n; i++) fact[i] = fact[i - <span class="literal">1</span>] * i;</code></div>
-<div class="code-row" data-no="70" id="line-70"><span class="num">70</span><code style="padding-left:10ch;text-indent:-2ch">ifact[n] = fact[n].inv_gcd().second;</code></div>
-<div class="code-row" data-no="71" id="line-71"><span class="num">71</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = n; i &gt; <span class="literal">0</span>; i--) ifact[i - <span class="literal">1</span>] = ifact[i] * i;</code></div>
-<div class="code-row" data-no="72" id="line-72"><span class="num">72</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="73" id="line-73"><span class="num">73</span><code style="padding-left:6ch;text-indent:-2ch">T C(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div>
-<div class="code-row" data-no="74" id="line-74"><span class="num">74</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (n &lt; <span class="literal">0</span> || r &lt; <span class="literal">0</span> || r &gt; n) <span class="kw">return</span> <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="75" id="line-75"><span class="num">75</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> fact[n] * ifact[r] * ifact[n - r];</code></div>
-<div class="code-row" data-no="76" id="line-76"><span class="num">76</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="77" id="line-77"><span class="num">77</span><code style="padding-left:6ch;text-indent:-2ch">T P(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div>
-<div class="code-row" data-no="78" id="line-78"><span class="num">78</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (n &lt; <span class="literal">0</span> || r &lt; <span class="literal">0</span> || r &gt; n) <span class="kw">return</span> <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="79" id="line-79"><span class="num">79</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> fact[n] * ifact[n - r];</code></div>
-<div class="code-row" data-no="80" id="line-80"><span class="num">80</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="81" id="line-81"><span class="num">81</span><code style="padding-left:6ch;text-indent:-2ch">T H(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div>
-<div class="code-row" data-no="82" id="line-82"><span class="num">82</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (n &lt;= <span class="literal">0</span> || r &lt; <span class="literal">0</span>) <span class="kw">return</span> (n | r) == <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="83" id="line-83"><span class="num">83</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> C(n + r - <span class="literal">1</span>, r);</code></div>
-<div class="code-row" data-no="84" id="line-84"><span class="num">84</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="85" id="line-85"><span class="num">85</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
+<div class="code-row" data-no="1" data-code="using ll = long long;" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> ll = <span class="kw">long</span> <span class="kw">long</span>;</code></div>
+<div class="code-row" data-no="2" data-code="" id="line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
+<div class="code-row" data-no="3" data-code="template &lt;int MOD&gt;" id="line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">int</span> MOD&gt;</code></div>
+<div class="code-row" data-no="4" data-code="struct mint {" id="line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> mint {</code></div>
+<div class="code-row" data-no="5" data-code="    int v;" id="line-5"><span class="num">5</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> v;</code></div>
+<div class="code-row" data-no="6" data-code="    mint(ll x = 0) {" id="line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch">mint(ll x = <span class="literal">0</span>) {</code></div>
+<div class="code-row" data-no="7" data-code="        x %= MOD;" id="line-7"><span class="num">7</span><code style="padding-left:10ch;text-indent:-2ch">x %= MOD;</code></div>
+<div class="code-row" data-no="8" data-code="        if (x &lt; 0) x += MOD;" id="line-8"><span class="num">8</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (x &lt; <span class="literal">0</span>) x += MOD;</code></div>
+<div class="code-row" data-no="9" data-code="        v = x;" id="line-9"><span class="num">9</span><code style="padding-left:10ch;text-indent:-2ch">v = x;</code></div>
+<div class="code-row" data-no="10" data-code="    }" id="line-10"><span class="num">10</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="11" data-code="    mint&amp; operator+=(const mint&amp; o) {" id="line-11"><span class="num">11</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>+=(<span class="kw">const</span> mint&amp; o) {</code></div>
+<div class="code-row" data-no="12" data-code="        ll sum = (ll)v + o.v;" id="line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">ll sum = (ll)v + o.v;</code></div>
+<div class="code-row" data-no="13" data-code="        v = sum &gt;= MOD ? sum - MOD : sum;" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch">v = sum &gt;= MOD ? sum - MOD : sum;</code></div>
+<div class="code-row" data-no="14" data-code="        return *this;" id="line-14"><span class="num">14</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
+<div class="code-row" data-no="15" data-code="    }" id="line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="16" data-code="    mint&amp; operator-=(const mint&amp; o) {" id="line-16"><span class="num">16</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>-=(<span class="kw">const</span> mint&amp; o) {</code></div>
+<div class="code-row" data-no="17" data-code="        ll diff = (ll)v - o.v;" id="line-17"><span class="num">17</span><code style="padding-left:10ch;text-indent:-2ch">ll diff = (ll)v - o.v;</code></div>
+<div class="code-row" data-no="18" data-code="        v = diff &lt; 0 ? diff + MOD : diff;" id="line-18"><span class="num">18</span><code style="padding-left:10ch;text-indent:-2ch">v = diff &lt; <span class="literal">0</span> ? diff + MOD : diff;</code></div>
+<div class="code-row" data-no="19" data-code="        return *this;" id="line-19"><span class="num">19</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
+<div class="code-row" data-no="20" data-code="    }" id="line-20"><span class="num">20</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="21" data-code="    mint&amp; operator*=(const mint&amp; o) {" id="line-21"><span class="num">21</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>*=(<span class="kw">const</span> mint&amp; o) {</code></div>
+<div class="code-row" data-no="22" data-code="        v = (ll)v * o.v % MOD;" id="line-22"><span class="num">22</span><code style="padding-left:10ch;text-indent:-2ch">v = (ll)v * o.v % MOD;</code></div>
+<div class="code-row" data-no="23" data-code="        return *this;" id="line-23"><span class="num">23</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this;</code></div>
+<div class="code-row" data-no="24" data-code="    }" id="line-24"><span class="num">24</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="25" data-code="    mint&amp; operator/=(const mint&amp; o) {" id="line-25"><span class="num">25</span><code style="padding-left:6ch;text-indent:-2ch">mint&amp; <span class="kw">operator</span>/=(<span class="kw">const</span> mint&amp; o) {</code></div>
+<div class="code-row" data-no="26" data-code="        auto [g, x] = o.inv_gcd();" id="line-26"><span class="num">26</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">auto</span> [g, x] = o.inv_gcd();</code></div>
+<div class="code-row" data-no="27" data-code="        assert(g == 1);" id="line-27"><span class="num">27</span><code style="padding-left:10ch;text-indent:-2ch">assert(g == <span class="literal">1</span>);</code></div>
+<div class="code-row" data-no="28" data-code="        return *this *= x;" id="line-28"><span class="num">28</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> *this *= x;</code></div>
+<div class="code-row" data-no="29" data-code="    }" id="line-29"><span class="num">29</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="30" data-code="    friend mint operator+(mint a, const mint&amp; b) { return a += b; }" id="line-30"><span class="num">30</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>+(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a += b; }</code></div>
+<div class="code-row" data-no="31" data-code="    friend mint operator-(mint a, const mint&amp; b) { return a -= b; }" id="line-31"><span class="num">31</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>-(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a -= b; }</code></div>
+<div class="code-row" data-no="32" data-code="    friend mint operator*(mint a, const mint&amp; b) { return a *= b; }" id="line-32"><span class="num">32</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>*(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a *= b; }</code></div>
+<div class="code-row" data-no="33" data-code="    friend mint operator/(mint a, const mint&amp; b) { return a /= b; }" id="line-33"><span class="num">33</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">friend</span> mint <span class="kw">operator</span>/(mint a, <span class="kw">const</span> mint&amp; b) { <span class="kw">return</span> a /= b; }</code></div>
+<div class="code-row" data-no="34" data-code="    bool operator==(const mint&amp;) const = default;" id="line-34"><span class="num">34</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> <span class="kw">operator</span>==(<span class="kw">const</span> mint&amp;) <span class="kw">const</span> = default;</code></div>
+<div class="code-row" data-no="35" data-code="    mint pow(ll n) const {" id="line-35"><span class="num">35</span><code style="padding-left:6ch;text-indent:-2ch">mint pow(ll n) <span class="kw">const</span> {</code></div>
+<div class="code-row" data-no="36" data-code="        mint x = *this, r = 1;" id="line-36"><span class="num">36</span><code style="padding-left:10ch;text-indent:-2ch">mint x = *this, r = <span class="literal">1</span>;</code></div>
+<div class="code-row" data-no="37" data-code="        while (n) {" id="line-37"><span class="num">37</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (n) {</code></div>
+<div class="code-row" data-no="38" data-code="            if (n &amp; 1) r *= x;" id="line-38"><span class="num">38</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (n &amp; <span class="literal">1</span>) r *= x;</code></div>
+<div class="code-row" data-no="39" data-code="            x *= x;" id="line-39"><span class="num">39</span><code style="padding-left:14ch;text-indent:-2ch">x *= x;</code></div>
+<div class="code-row" data-no="40" data-code="            n &gt;&gt;= 1;" id="line-40"><span class="num">40</span><code style="padding-left:14ch;text-indent:-2ch">n &gt;&gt;= <span class="literal">1</span>;</code></div>
+<div class="code-row" data-no="41" data-code="        }" id="line-41"><span class="num">41</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="42" data-code="        return r;" id="line-42"><span class="num">42</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> r;</code></div>
+<div class="code-row" data-no="43" data-code="    }" id="line-43"><span class="num">43</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="44" data-code="    pair&lt;int, int&gt; inv_gcd() const {" id="line-44"><span class="num">44</span><code style="padding-left:6ch;text-indent:-2ch">pair&lt;<span class="kw">int</span>, <span class="kw">int</span>&gt; inv_gcd() <span class="kw">const</span> {</code></div>
+<div class="code-row" data-no="45" data-code="        ll a = MOD, b = v, x = 0, y = 1, q;" id="line-45"><span class="num">45</span><code style="padding-left:10ch;text-indent:-2ch">ll a = MOD, b = v, x = <span class="literal">0</span>, y = <span class="literal">1</span>, q;</code></div>
+<div class="code-row" data-no="46" data-code="        while (b) {" id="line-46"><span class="num">46</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (b) {</code></div>
+<div class="code-row" data-no="47" data-code="            q = a / b;" id="line-47"><span class="num">47</span><code style="padding-left:14ch;text-indent:-2ch">q = a / b;</code></div>
+<div class="code-row" data-no="48" data-code="            swap(a -= q * b, b);" id="line-48"><span class="num">48</span><code style="padding-left:14ch;text-indent:-2ch">swap(a -= q * b, b);</code></div>
+<div class="code-row" data-no="49" data-code="            swap(x -= q * y, y);" id="line-49"><span class="num">49</span><code style="padding-left:14ch;text-indent:-2ch">swap(x -= q * y, y);</code></div>
+<div class="code-row" data-no="50" data-code="        }" id="line-50"><span class="num">50</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="51" data-code="        if (x &lt; 0) x += MOD / a;" id="line-51"><span class="num">51</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (x &lt; <span class="literal">0</span>) x += MOD / a;</code></div>
+<div class="code-row" data-no="52" data-code="        return {a, x};" id="line-52"><span class="num">52</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> {a, x};</code></div>
+<div class="code-row" data-no="53" data-code="    }" id="line-53"><span class="num">53</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="54" data-code="};" id="line-54"><span class="num">54</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
+<div class="code-row" data-no="55" data-code="" id="line-55"><span class="num">55</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
+<div class="code-row shaded" data-no="56" data-code="template &lt;int P, int Q&gt;" id="line-56"><span class="num">56</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">int</span> P, <span class="kw">int</span> Q&gt;</code></div>
+<div class="code-row shaded" data-no="57" data-code="ll crt(mint&lt;P&gt; x, mint&lt;Q&gt; y) {" id="line-57"><span class="num">57</span><code style="padding-left:2ch;text-indent:-2ch">ll crt(mint&lt;P&gt; x, mint&lt;Q&gt; y) {</code></div>
+<div class="code-row shaded" data-no="58" data-code="    auto [g, inv] = mint&lt;P&gt;(Q).inv_gcd();" id="line-58"><span class="num">58</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">auto</span> [g, inv] = mint&lt;P&gt;(Q).inv_gcd();</code></div>
+<div class="code-row shaded" data-no="59" data-code="    int d = x.v - y.v, p = P / g;" id="line-59"><span class="num">59</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> d = x.v - y.v, p = P / g;</code></div>
+<div class="code-row shaded" data-no="60" data-code="    if (d % g) return -1;" id="line-60"><span class="num">60</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> (d % g) <span class="kw">return</span> -<span class="literal">1</span>;</code></div>
+<div class="code-row shaded" data-no="61" data-code="    int t = d / g % p;" id="line-61"><span class="num">61</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> t = d / g % p;</code></div>
+<div class="code-row shaded" data-no="62" data-code="    if (t &lt; 0) t += p;" id="line-62"><span class="num">62</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> (t &lt; <span class="literal">0</span>) t += p;</code></div>
+<div class="code-row shaded" data-no="63" data-code="    return y.v + ll(t) * inv % p * Q;" id="line-63"><span class="num">63</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">return</span> y.v + ll(t) * inv % p * Q;</code></div>
+<div class="code-row shaded" data-no="64" data-code="}" id="line-64"><span class="num">64</span><code style="padding-left:2ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="65" data-code="struct Comb {" id="line-65"><span class="num">65</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> Comb {</code></div>
+<div class="code-row shaded" data-no="66" data-code="    using T = mint&lt;998244353&gt;;" id="line-66"><span class="num">66</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">using</span> T = mint&lt;<span class="literal">998244353</span>&gt;;</code></div>
+<div class="code-row shaded" data-no="67" data-code="    vector&lt;T&gt; fact, ifact;" id="line-67"><span class="num">67</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;T&gt; fact, ifact;</code></div>
+<div class="code-row shaded" data-no="68" data-code="    Comb(int n) : fact(n + 1), ifact(n + 1) {" id="line-68"><span class="num">68</span><code style="padding-left:6ch;text-indent:-2ch">Comb(<span class="kw">int</span> n) : fact(n + <span class="literal">1</span>), ifact(n + <span class="literal">1</span>) {</code></div>
+<div class="code-row shaded" data-no="69" data-code="        fact[0] = 1;" id="line-69"><span class="num">69</span><code style="padding-left:10ch;text-indent:-2ch">fact[<span class="literal">0</span>] = <span class="literal">1</span>;</code></div>
+<div class="code-row shaded" data-no="70" data-code="        for (int i = 1; i &lt;= n; i++) fact[i] = fact[i - 1] * i;" id="line-70"><span class="num">70</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">1</span>; i &lt;= n; i++) fact[i] = fact[i - <span class="literal">1</span>] * i;</code></div>
+<div class="code-row shaded" data-no="71" data-code="        ifact[n] = fact[n].inv_gcd().second;" id="line-71"><span class="num">71</span><code style="padding-left:10ch;text-indent:-2ch">ifact[n] = fact[n].inv_gcd().second;</code></div>
+<div class="code-row shaded" data-no="72" data-code="        for (int i = n; i &gt; 0; i--) ifact[i - 1] = ifact[i] * i;" id="line-72"><span class="num">72</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span> i = n; i &gt; <span class="literal">0</span>; i--) ifact[i - <span class="literal">1</span>] = ifact[i] * i;</code></div>
+<div class="code-row shaded" data-no="73" data-code="    }" id="line-73"><span class="num">73</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="74" data-code="    T C(int n, int r) const {" id="line-74"><span class="num">74</span><code style="padding-left:6ch;text-indent:-2ch">T C(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div>
+<div class="code-row shaded" data-no="75" data-code="        if (n &lt; 0 || r &lt; 0 || r &gt; n) return 0;" id="line-75"><span class="num">75</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (n &lt; <span class="literal">0</span> || r &lt; <span class="literal">0</span> || r &gt; n) <span class="kw">return</span> <span class="literal">0</span>;</code></div>
+<div class="code-row shaded" data-no="76" data-code="        return fact[n] * ifact[r] * ifact[n - r];" id="line-76"><span class="num">76</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> fact[n] * ifact[r] * ifact[n - r];</code></div>
+<div class="code-row shaded" data-no="77" data-code="    }" id="line-77"><span class="num">77</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="78" data-code="    T P(int n, int r) const {" id="line-78"><span class="num">78</span><code style="padding-left:6ch;text-indent:-2ch">T P(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div>
+<div class="code-row shaded" data-no="79" data-code="        if (n &lt; 0 || r &lt; 0 || r &gt; n) return 0;" id="line-79"><span class="num">79</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (n &lt; <span class="literal">0</span> || r &lt; <span class="literal">0</span> || r &gt; n) <span class="kw">return</span> <span class="literal">0</span>;</code></div>
+<div class="code-row shaded" data-no="80" data-code="        return fact[n] * ifact[n - r];" id="line-80"><span class="num">80</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> fact[n] * ifact[n - r];</code></div>
+<div class="code-row shaded" data-no="81" data-code="    }" id="line-81"><span class="num">81</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="82" data-code="    T H(int n, int r) const {" id="line-82"><span class="num">82</span><code style="padding-left:6ch;text-indent:-2ch">T H(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div>
+<div class="code-row shaded" data-no="83" data-code="        if (n &lt;= 0 || r &lt; 0) return (n | r) == 0;" id="line-83"><span class="num">83</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (n &lt;= <span class="literal">0</span> || r &lt; <span class="literal">0</span>) <span class="kw">return</span> (n | r) == <span class="literal">0</span>;</code></div>
+<div class="code-row shaded" data-no="84" data-code="        return C(n + r - 1, r);" id="line-84"><span class="num">84</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> C(n + r - <span class="literal">1</span>, r);</code></div>
+<div class="code-row shaded" data-no="85" data-code="    }" id="line-85"><span class="num">85</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row shaded" data-no="86" data-code="};" id="line-86"><span class="num">86</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
 <div class="note-start"><h2>説明</h2></div>
 <section class="note"><div class="target"><a class="ref" href="#line-35">35</a><code>mint pow(ll n) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">n乗を返す</p><p class="meta comp">計算量 O(log n)</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#line-44">44</a><code>pair&lt;<span class="kw">int</span>, <span class="kw">int</span>&gt; inv_gcd() <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">(g,x)を返す。v*x ≡ g (mod MOD)、g = gcd(v,MOD)</p><p class="meta comp">計算量 O(log MOD)</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-55">55</a><code><span class="kw">template</span> &lt;<span class="kw">int</span> P, <span class="kw">int</span> Q&gt;</code></div><div class="description"><p class="meta expl">a ≡ x (mod P), a ≡ y (mod Q) を統合する</p><p class="meta text">解なしなら-1。結果は[0,lcm(P,Q))に正規化</p><p class="meta comp">計算量 O(log min(P,Q))</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-64">64</a><code><span class="kw">struct</span> Comb {</code></div><div class="description"><p class="meta text">階乗が可逆である範囲を前計算する</p><p class="meta text">素数MODの場合、前計算上限N &lt; MOD</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-67">67</a><code>Comb(<span class="kw">int</span> n) : fact(n + <span class="literal">1</span>), ifact(n + <span class="literal">1</span>) {</code></div><div class="description"><p class="meta comp">計算量 O(N + log MOD)</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-73">73</a><code>T C(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">組合せ nCr</p><p class="meta comp">計算量 O(1)</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-77">77</a><code>T P(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">順列 nPr</p><p class="meta comp">計算量 O(1)</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-81">81</a><code>T H(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">重複組合せ nHr</p><p class="meta text">n &gt; 0, r &gt;= 0 のとき n+r-1 が前計算上限以下であること</p><p class="meta comp">計算量 O(1)</p></div></section></div>
+<section class="note"><div class="target"><a class="ref" href="#line-57">57</a><code>ll crt(mint&lt;P&gt; x, mint&lt;Q&gt; y) {</code></div><div class="description"><p class="meta expl">a ≡ x (mod P), a ≡ y (mod Q) を統合する</p><p class="meta text">解なしなら-1。結果は[0,lcm(P,Q))に正規化</p><p class="meta comp">計算量 O(log min(P,Q))</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-65">65</a><code><span class="kw">struct</span> Comb {</code></div><div class="description"><p class="meta text">階乗が可逆である範囲を前計算する</p><p class="meta text">素数MODの場合、前計算上限N &lt; MOD</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-68">68</a><code>Comb(<span class="kw">int</span> n) : fact(n + <span class="literal">1</span>), ifact(n + <span class="literal">1</span>) {</code></div><div class="description"><p class="meta comp">計算量 O(N + log MOD)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-74">74</a><code>T C(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">組合せ nCr</p><p class="meta comp">計算量 O(1)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-78">78</a><code>T P(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">順列 nPr</p><p class="meta comp">計算量 O(1)</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-82">82</a><code>T H(<span class="kw">int</span> n, <span class="kw">int</span> r) <span class="kw">const</span> {</code></div><div class="description"><p class="meta expl">重複組合せ nHr</p><p class="meta text">n &gt; 0, r &gt;= 0 のとき n+r-1 が前計算上限以下であること</p><p class="meta comp">計算量 O(1)</p></div></section></div>
 <main id="screen"><div class="screen-layout"><article class="screen-code"></article>
 <aside class="screen-notes" aria-label="説明"></aside></div></main>
 <div id="print-pages" aria-hidden="true"></div><script>
@@ -168,6 +172,29 @@ const source=document.querySelector('#source');
 const groups=Array.from(source.querySelectorAll(':scope > .library-source'));
 if(!groups.length) groups.push(source);
 const blocks=[];
+async function copyCode(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Clipboard access can be denied even in a secure context.
+        }
+    }
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.appendChild(field);
+    try {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        if (active && active.focus) active.focus();
+    }
+}
 screen.replaceChildren();
 groups.forEach((group,index)=>{
 if(index){
@@ -183,6 +210,29 @@ const copy=block.cloneNode(true);
 (block.classList.contains('note')||block.classList.contains('note-start')?notes:code).appendChild(copy);
 }
 screen.appendChild(layout);
+const actions = document.createElement('div');
+actions.className = 'code-actions';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'copy-code';
+button.textContent = 'コピー';
+button.setAttribute('aria-label', group.querySelector('h1').textContent + 'のコードをコピー');
+button.setAttribute('aria-live', 'polite');
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const text = Array.from(group.querySelectorAll('.code-row'), row => row.dataset.code).join('\n');
+        await copyCode(text + '\n');
+        button.textContent = 'コピーしました';
+    } catch (error) {
+        button.textContent = 'コピー失敗';
+    } finally {
+        button.disabled = false;
+        window.setTimeout(() => { button.textContent = 'コピー'; }, 1800);
+    }
+});
+actions.appendChild(button);
+code.insertBefore(actions, code.querySelector('.code-row'));
 });
 function buildPrint(){
 pages.replaceChildren();

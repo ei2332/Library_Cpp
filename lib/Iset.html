@@ -8,6 +8,9 @@ body{background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,'Yu
 #screen{max-width:1480px;margin:26px auto 60px;padding:0 20px}
 .screen-layout{display:grid;grid-template-columns:minmax(0,65fr) minmax(310px,35fr);align-items:start;background:white;border:1px solid #dce2e9;border-radius:8px;box-shadow:0 7px 28px #26384d0b}
 .screen-code{min-width:0;padding:24px 27px 38px}
+.code-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.copy-code{border:1px solid var(--rule);border-radius:4px;background:white;color:var(--ink);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.copy-code:hover{background:#eef3f8}.copy-code:focus-visible{outline:2px solid #245c88;outline-offset:2px}
 .screen-notes{position:sticky;top:12px;overflow-y:auto;max-height:calc(100vh - 24px);min-width:0;padding:23px 25px 28px;border-left:1px solid var(--rule)}
 .intro{margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
 .intro h1{font-size:24px;line-height:1.25;margin:0 0 7px}
@@ -64,24 +67,24 @@ html,body{background:white!important}#screen{display:none!important}
 }
 </style></head>
 <body><div id="source" hidden><header class="intro"><h1>Iset</h1><p>PBDSによる順序統計付き集合。Imapは値を持つ順序統計付き連想配列。</p></header>
-<div class="code-row" data-no="1" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch">#include &lt;ext/pb_ds/assoc_container.hpp&gt;</code></div>
-<div class="code-row" data-no="2" id="line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch">#include &lt;ext/pb_ds/tree_policy.hpp&gt;</code></div>
-<div class="code-row" data-no="3" id="line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> <span class="kw">namespace</span> __gnu_pbds;</code></div>
-<div class="code-row" data-no="4" id="line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">typename</span> T, <span class="kw">typename</span> S = null_type&gt;</code></div>
-<div class="code-row" data-no="5" id="line-5"><span class="num">5</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> Iset : tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt; {</code></div>
-<div class="code-row" data-no="6" id="line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">using</span> base = tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt;;</code></div>
-<div class="code-row" data-no="7" id="line-7"><span class="num">7</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">using</span> base::base;</code></div>
-<div class="code-row" data-no="8" id="line-8"><span class="num">8</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">auto</span> kth(size_t k) { <span class="kw">return</span> this-&gt;find_by_order(k); }</code></div>
-<div class="code-row" data-no="9" id="line-9"><span class="num">9</span><code style="padding-left:6ch;text-indent:-2ch">size_t rank(<span class="kw">const</span> T&amp; x) { <span class="kw">return</span> this-&gt;order_of_key(x); }</code></div>
-<div class="code-row" data-no="10" id="line-10"><span class="num">10</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
-<div class="code-row" data-no="11" id="line-11"><span class="num">11</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">typename</span> T, <span class="kw">typename</span> S&gt;</code></div>
-<div class="code-row" data-no="12" id="line-12"><span class="num">12</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> Imap = Iset&lt;T, S&gt;;</code></div>
+<div class="code-row" data-no="1" data-code="#include &lt;ext/pb_ds/assoc_container.hpp&gt;" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch">#include &lt;ext/pb_ds/assoc_container.hpp&gt;</code></div>
+<div class="code-row" data-no="2" data-code="#include &lt;ext/pb_ds/tree_policy.hpp&gt;" id="line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch">#include &lt;ext/pb_ds/tree_policy.hpp&gt;</code></div>
+<div class="code-row" data-no="3" data-code="using namespace __gnu_pbds;" id="line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> <span class="kw">namespace</span> __gnu_pbds;</code></div>
+<div class="code-row" data-no="4" data-code="template &lt;typename T, typename S = null_type&gt;" id="line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">typename</span> T, <span class="kw">typename</span> S = null_type&gt;</code></div>
+<div class="code-row" data-no="5" data-code="struct Iset : tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt; {" id="line-5"><span class="num">5</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> Iset : tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt; {</code></div>
+<div class="code-row" data-no="6" data-code="    using base = tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt;;" id="line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">using</span> base = tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt;;</code></div>
+<div class="code-row" data-no="7" data-code="    using base::base;" id="line-7"><span class="num">7</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">using</span> base::base;</code></div>
+<div class="code-row" data-no="8" data-code="    auto kth(size_t k) { return this-&gt;find_by_order(k); }" id="line-8"><span class="num">8</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">auto</span> kth(size_t k) { <span class="kw">return</span> this-&gt;find_by_order(k); }</code></div>
+<div class="code-row" data-no="9" data-code="    size_t rank(const T&amp; x) { return this-&gt;order_of_key(x); }" id="line-9"><span class="num">9</span><code style="padding-left:6ch;text-indent:-2ch">size_t rank(<span class="kw">const</span> T&amp; x) { <span class="kw">return</span> this-&gt;order_of_key(x); }</code></div>
+<div class="code-row" data-no="10" data-code="};" id="line-10"><span class="num">10</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
+<div class="code-row" data-no="11" data-code="template &lt;typename T, typename S&gt;" id="line-11"><span class="num">11</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">template</span> &lt;<span class="kw">typename</span> T, <span class="kw">typename</span> S&gt;</code></div>
+<div class="code-row" data-no="12" data-code="using Imap = Iset&lt;T, S&gt;;" id="line-12"><span class="num">12</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> Imap = Iset&lt;T, S&gt;;</code></div>
 <div class="note-start"><h2>説明</h2></div>
 <section class="note"><div class="target"><a class="ref" href="#line-1">1</a><code>#include &lt;ext/pb_ds/assoc_container.hpp&gt;</code></div><div class="description"><p class="meta text">以下のPBDS用ヘッダーとusing宣言は #define int long long より前に置く</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-5">5</a><code><span class="kw">struct</span> Iset : tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt; {</code></div><div class="description"><p class="meta text">less&lt;T&gt;をless_equal&lt;T&gt;にするとmultiset,multimapになる</p></div></section>
+<section class="note"><div class="target"><a class="ref" href="#line-5">5</a><code><span class="kw">struct</span> Iset : tree&lt;T, S, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt; {</code></div><div class="description"><p class="meta text">重複キーはpair&lt;値,一意ID&gt;で区別する。比較には狭義弱順序を満たすlessを用いる。</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#line-8">8</a><code><span class="kw">auto</span> kth(size_t k) { <span class="kw">return</span> this-&gt;find_by_order(k); }</code></div><div class="description"><p class="meta expl">小さい方からk番目（0-indexed）の要素のイテレータを返す。範囲外ではend()</p><p class="meta comp">計算量 O(log N)</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#line-9">9</a><code>size_t rank(<span class="kw">const</span> T&amp; x) { <span class="kw">return</span> this-&gt;order_of_key(x); }</code></div><div class="description"><p class="meta expl">x未満のキーの個数を返す</p><p class="meta comp">計算量 O(log N)</p></div></section>
-<section class="note"><div class="target"><a class="ref" href="#line-11">11</a><code><span class="kw">template</span> &lt;<span class="kw">typename</span> T, <span class="kw">typename</span> S&gt;</code></div><div class="description"><p class="meta expl">値を持つ順序統計付き連想配列</p></div></section></div>
+<section class="note"><div class="target"><a class="ref" href="#line-12">12</a><code><span class="kw">using</span> Imap = Iset&lt;T, S&gt;;</code></div><div class="description"><p class="meta expl">値を持つ順序統計付き連想配列</p></div></section></div>
 <main id="screen"><div class="screen-layout"><article class="screen-code"></article>
 <aside class="screen-notes" aria-label="説明"></aside></div></main>
 <div id="print-pages" aria-hidden="true"></div><script>
@@ -92,6 +95,29 @@ const source=document.querySelector('#source');
 const groups=Array.from(source.querySelectorAll(':scope > .library-source'));
 if(!groups.length) groups.push(source);
 const blocks=[];
+async function copyCode(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Clipboard access can be denied even in a secure context.
+        }
+    }
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.appendChild(field);
+    try {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        if (active && active.focus) active.focus();
+    }
+}
 screen.replaceChildren();
 groups.forEach((group,index)=>{
 if(index){
@@ -107,6 +133,29 @@ const copy=block.cloneNode(true);
 (block.classList.contains('note')||block.classList.contains('note-start')?notes:code).appendChild(copy);
 }
 screen.appendChild(layout);
+const actions = document.createElement('div');
+actions.className = 'code-actions';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'copy-code';
+button.textContent = 'コピー';
+button.setAttribute('aria-label', group.querySelector('h1').textContent + 'のコードをコピー');
+button.setAttribute('aria-live', 'polite');
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const text = Array.from(group.querySelectorAll('.code-row'), row => row.dataset.code).join('\n');
+        await copyCode(text + '\n');
+        button.textContent = 'コピーしました';
+    } catch (error) {
+        button.textContent = 'コピー失敗';
+    } finally {
+        button.disabled = false;
+        window.setTimeout(() => { button.textContent = 'コピー'; }, 1800);
+    }
+});
+actions.appendChild(button);
+code.insertBefore(actions, code.querySelector('.code-row'));
 });
 function buildPrint(){
 pages.replaceChildren();

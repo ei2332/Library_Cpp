@@ -8,6 +8,9 @@ body{background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,'Yu
 #screen{max-width:1480px;margin:26px auto 60px;padding:0 20px}
 .screen-layout{display:grid;grid-template-columns:minmax(0,65fr) minmax(310px,35fr);align-items:start;background:white;border:1px solid #dce2e9;border-radius:8px;box-shadow:0 7px 28px #26384d0b}
 .screen-code{min-width:0;padding:24px 27px 38px}
+.code-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.copy-code{border:1px solid var(--rule);border-radius:4px;background:white;color:var(--ink);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.copy-code:hover{background:#eef3f8}.copy-code:focus-visible{outline:2px solid #245c88;outline-offset:2px}
 .screen-notes{position:sticky;top:12px;overflow-y:auto;max-height:calc(100vh - 24px);min-width:0;padding:23px 25px 28px;border-left:1px solid var(--rule)}
 .intro{margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
 .intro h1{font-size:24px;line-height:1.25;margin:0 0 7px}
@@ -64,35 +67,35 @@ html,body{background:white!important}#screen{display:none!important}
 }
 </style></head>
 <body><div id="source" hidden><header class="intro"><h1>String</h1><p>文字列アルゴリズム（Manacher・Z Algorithm）</p></header>
-<div class="code-row" data-no="1" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; manacher(<span class="kw">const</span> string&amp; s) {</code></div>
-<div class="code-row" data-no="2" id="line-2"><span class="num">2</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> n = s.size(), i = <span class="literal">0</span>, j = <span class="literal">1</span>, k;</code></div>
-<div class="code-row" data-no="3" id="line-3"><span class="num">3</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; res(n);</code></div>
-<div class="code-row" data-no="4" id="line-4"><span class="num">4</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">while</span> (i &lt; n) {</code></div>
-<div class="code-row" data-no="5" id="line-5"><span class="num">5</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (i &gt;= j &amp;&amp; i + j &lt; n &amp;&amp; s[i - j] == s[i + j]) j++;</code></div>
-<div class="code-row" data-no="6" id="line-6"><span class="num">6</span><code style="padding-left:10ch;text-indent:-2ch">res[i] = j;</code></div>
-<div class="code-row" data-no="7" id="line-7"><span class="num">7</span><code style="padding-left:10ch;text-indent:-2ch">k = <span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="8" id="line-8"><span class="num">8</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (i - k &gt;= <span class="literal">0</span> &amp;&amp; i + k &lt; n &amp;&amp; k + res[i - k] &lt; j) {</code></div>
-<div class="code-row" data-no="9" id="line-9"><span class="num">9</span><code style="padding-left:14ch;text-indent:-2ch">res[i + k] = res[i - k];</code></div>
-<div class="code-row" data-no="10" id="line-10"><span class="num">10</span><code style="padding-left:14ch;text-indent:-2ch">k++;</code></div>
-<div class="code-row" data-no="11" id="line-11"><span class="num">11</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="12" id="line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">i += k;</code></div>
-<div class="code-row" data-no="13" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch">j -= k;</code></div>
-<div class="code-row" data-no="14" id="line-14"><span class="num">14</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="15" id="line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">return</span> res;</code></div>
-<div class="code-row" data-no="16" id="line-16"><span class="num">16</span><code style="padding-left:2ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="17" id="line-17"><span class="num">17</span><code style="padding-left:2ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; z_algorithm(<span class="kw">const</span> string&amp; s) {</code></div>
-<div class="code-row" data-no="18" id="line-18"><span class="num">18</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> n = s.size(), i = <span class="literal">1</span>, j = <span class="literal">0</span>, k;</code></div>
-<div class="code-row" data-no="19" id="line-19"><span class="num">19</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; res(n);</code></div>
-<div class="code-row" data-no="20" id="line-20"><span class="num">20</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">while</span> (i &lt; n) {</code></div>
-<div class="code-row" data-no="21" id="line-21"><span class="num">21</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (i + j &lt; n &amp;&amp; s[i + j] == s[j]) j++;</code></div>
-<div class="code-row" data-no="22" id="line-22"><span class="num">22</span><code style="padding-left:10ch;text-indent:-2ch">res[i] = j;</code></div>
-<div class="code-row" data-no="23" id="line-23"><span class="num">23</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (k = <span class="literal">1</span>; i + k &lt; n &amp;&amp; k + res[k] &lt; j; k++) res[i + k] = res[k];</code></div>
-<div class="code-row" data-no="24" id="line-24"><span class="num">24</span><code style="padding-left:10ch;text-indent:-2ch">i += k;</code></div>
-<div class="code-row" data-no="25" id="line-25"><span class="num">25</span><code style="padding-left:10ch;text-indent:-2ch">j -= min(j, k);</code></div>
-<div class="code-row" data-no="26" id="line-26"><span class="num">26</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="27" id="line-27"><span class="num">27</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> (n) res[<span class="literal">0</span>] = n;</code></div>
-<div class="code-row" data-no="28" id="line-28"><span class="num">28</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">return</span> res;</code></div>
-<div class="code-row" data-no="29" id="line-29"><span class="num">29</span><code style="padding-left:2ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="1" data-code="vector&lt;int&gt; manacher(const string&amp; s) {" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; manacher(<span class="kw">const</span> string&amp; s) {</code></div>
+<div class="code-row" data-no="2" data-code="    int n = s.size(), i = 0, j = 1, k;" id="line-2"><span class="num">2</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> n = s.size(), i = <span class="literal">0</span>, j = <span class="literal">1</span>, k;</code></div>
+<div class="code-row" data-no="3" data-code="    vector&lt;int&gt; res(n);" id="line-3"><span class="num">3</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; res(n);</code></div>
+<div class="code-row" data-no="4" data-code="    while (i &lt; n) {" id="line-4"><span class="num">4</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">while</span> (i &lt; n) {</code></div>
+<div class="code-row" data-no="5" data-code="        while (i &gt;= j &amp;&amp; i + j &lt; n &amp;&amp; s[i - j] == s[i + j]) j++;" id="line-5"><span class="num">5</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (i &gt;= j &amp;&amp; i + j &lt; n &amp;&amp; s[i - j] == s[i + j]) j++;</code></div>
+<div class="code-row" data-no="6" data-code="        res[i] = j;" id="line-6"><span class="num">6</span><code style="padding-left:10ch;text-indent:-2ch">res[i] = j;</code></div>
+<div class="code-row" data-no="7" data-code="        k = 1;" id="line-7"><span class="num">7</span><code style="padding-left:10ch;text-indent:-2ch">k = <span class="literal">1</span>;</code></div>
+<div class="code-row" data-no="8" data-code="        while (i - k &gt;= 0 &amp;&amp; i + k &lt; n &amp;&amp; k + res[i - k] &lt; j) {" id="line-8"><span class="num">8</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (i - k &gt;= <span class="literal">0</span> &amp;&amp; i + k &lt; n &amp;&amp; k + res[i - k] &lt; j) {</code></div>
+<div class="code-row" data-no="9" data-code="            res[i + k] = res[i - k];" id="line-9"><span class="num">9</span><code style="padding-left:14ch;text-indent:-2ch">res[i + k] = res[i - k];</code></div>
+<div class="code-row" data-no="10" data-code="            k++;" id="line-10"><span class="num">10</span><code style="padding-left:14ch;text-indent:-2ch">k++;</code></div>
+<div class="code-row" data-no="11" data-code="        }" id="line-11"><span class="num">11</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="12" data-code="        i += k;" id="line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">i += k;</code></div>
+<div class="code-row" data-no="13" data-code="        j -= k;" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch">j -= k;</code></div>
+<div class="code-row" data-no="14" data-code="    }" id="line-14"><span class="num">14</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="15" data-code="    return res;" id="line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">return</span> res;</code></div>
+<div class="code-row" data-no="16" data-code="}" id="line-16"><span class="num">16</span><code style="padding-left:2ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="17" data-code="vector&lt;int&gt; z_algorithm(const string&amp; s) {" id="line-17"><span class="num">17</span><code style="padding-left:2ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; z_algorithm(<span class="kw">const</span> string&amp; s) {</code></div>
+<div class="code-row" data-no="18" data-code="    int n = s.size(), i = 1, j = 0, k;" id="line-18"><span class="num">18</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> n = s.size(), i = <span class="literal">1</span>, j = <span class="literal">0</span>, k;</code></div>
+<div class="code-row" data-no="19" data-code="    vector&lt;int&gt; res(n);" id="line-19"><span class="num">19</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; res(n);</code></div>
+<div class="code-row" data-no="20" data-code="    while (i &lt; n) {" id="line-20"><span class="num">20</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">while</span> (i &lt; n) {</code></div>
+<div class="code-row" data-no="21" data-code="        while (i + j &lt; n &amp;&amp; s[i + j] == s[j]) j++;" id="line-21"><span class="num">21</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (i + j &lt; n &amp;&amp; s[i + j] == s[j]) j++;</code></div>
+<div class="code-row" data-no="22" data-code="        res[i] = j;" id="line-22"><span class="num">22</span><code style="padding-left:10ch;text-indent:-2ch">res[i] = j;</code></div>
+<div class="code-row" data-no="23" data-code="        for (k = 1; i + k &lt; n &amp;&amp; k + res[k] &lt; j; k++) res[i + k] = res[k];" id="line-23"><span class="num">23</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (k = <span class="literal">1</span>; i + k &lt; n &amp;&amp; k + res[k] &lt; j; k++) res[i + k] = res[k];</code></div>
+<div class="code-row" data-no="24" data-code="        i += k;" id="line-24"><span class="num">24</span><code style="padding-left:10ch;text-indent:-2ch">i += k;</code></div>
+<div class="code-row" data-no="25" data-code="        j -= min(j, k);" id="line-25"><span class="num">25</span><code style="padding-left:10ch;text-indent:-2ch">j -= min(j, k);</code></div>
+<div class="code-row" data-no="26" data-code="    }" id="line-26"><span class="num">26</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="27" data-code="    if (n) res[0] = n;" id="line-27"><span class="num">27</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> (n) res[<span class="literal">0</span>] = n;</code></div>
+<div class="code-row" data-no="28" data-code="    return res;" id="line-28"><span class="num">28</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">return</span> res;</code></div>
+<div class="code-row" data-no="29" data-code="}" id="line-29"><span class="num">29</span><code style="padding-left:2ch;text-indent:-2ch">}</code></div>
 <div class="note-start"><h2>説明</h2></div>
 <section class="note"><div class="target"><a class="ref" href="#line-1">1</a><code>vector&lt;<span class="kw">int</span>&gt; manacher(<span class="kw">const</span> string&amp; s) {</code></div><div class="description"><p class="meta expl">各位置を中心とする最長の奇数長回文の半径（中心を含む）</p><p class="meta text">s = ababa -&gt; {1, 2, 3, 2, 1}</p><p class="meta text">偶数長回文は文字間にダミー文字を挿入して求める</p><p class="meta comp">計算量 O(N)</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#line-17">17</a><code>vector&lt;<span class="kw">int</span>&gt; z_algorithm(<span class="kw">const</span> string&amp; s) {</code></div><div class="description"><p class="meta expl">各位置から始まる接尾辞と文字列全体の最長共通接頭辞長</p><p class="meta text">s = ababa -&gt; {5, 0, 3, 0, 1}</p><p class="meta text">res[0] = N（空文字列なら空配列）</p><p class="meta comp">計算量 O(N)</p></div></section></div>
@@ -106,6 +109,29 @@ const source=document.querySelector('#source');
 const groups=Array.from(source.querySelectorAll(':scope > .library-source'));
 if(!groups.length) groups.push(source);
 const blocks=[];
+async function copyCode(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Clipboard access can be denied even in a secure context.
+        }
+    }
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.appendChild(field);
+    try {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        if (active && active.focus) active.focus();
+    }
+}
 screen.replaceChildren();
 groups.forEach((group,index)=>{
 if(index){
@@ -121,6 +147,29 @@ const copy=block.cloneNode(true);
 (block.classList.contains('note')||block.classList.contains('note-start')?notes:code).appendChild(copy);
 }
 screen.appendChild(layout);
+const actions = document.createElement('div');
+actions.className = 'code-actions';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'copy-code';
+button.textContent = 'コピー';
+button.setAttribute('aria-label', group.querySelector('h1').textContent + 'のコードをコピー');
+button.setAttribute('aria-live', 'polite');
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const text = Array.from(group.querySelectorAll('.code-row'), row => row.dataset.code).join('\n');
+        await copyCode(text + '\n');
+        button.textContent = 'コピーしました';
+    } catch (error) {
+        button.textContent = 'コピー失敗';
+    } finally {
+        button.disabled = false;
+        window.setTimeout(() => { button.textContent = 'コピー'; }, 1800);
+    }
+});
+actions.appendChild(button);
+code.insertBefore(actions, code.querySelector('.code-row'));
 });
 function buildPrint(){
 pages.replaceChildren();

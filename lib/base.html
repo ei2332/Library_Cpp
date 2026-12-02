@@ -8,6 +8,9 @@ body{background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,'Yu
 #screen{max-width:1480px;margin:26px auto 60px;padding:0 20px}
 .screen-layout{display:grid;grid-template-columns:minmax(0,65fr) minmax(310px,35fr);align-items:start;background:white;border:1px solid #dce2e9;border-radius:8px;box-shadow:0 7px 28px #26384d0b}
 .screen-code{min-width:0;padding:24px 27px 38px}
+.code-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.copy-code{border:1px solid var(--rule);border-radius:4px;background:white;color:var(--ink);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.copy-code:hover{background:#eef3f8}.copy-code:focus-visible{outline:2px solid #245c88;outline-offset:2px}
 .screen-notes{position:sticky;top:12px;overflow-y:auto;max-height:calc(100vh - 24px);min-width:0;padding:23px 25px 28px;border-left:1px solid var(--rule)}
 .intro{margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
 .intro h1{font-size:24px;line-height:1.25;margin:0 0 7px}
@@ -64,15 +67,15 @@ html,body{background:white!important}#screen{display:none!important}
 }
 </style></head>
 <body><div id="source" hidden><header class="intro"><h1>base</h1></header>
-<div class="code-row" data-no="1" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch">#include &lt;bits/stdc++.h&gt;</code></div>
-<div class="code-row" data-no="2" id="line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> <span class="kw">namespace</span> std;</code></div>
-<div class="code-row" data-no="3" id="line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch">#define <span class="kw">int</span> <span class="kw">long</span> <span class="kw">long</span></code></div>
-<div class="code-row" data-no="4" id="line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="5" id="line-5"><span class="num">5</span><code style="padding-left:2ch;text-indent:-2ch">#ifndef DEBUG_OUT</code></div>
-<div class="code-row" data-no="6" id="line-6"><span class="num">6</span><code style="padding-left:2ch;text-indent:-2ch">#define debug(...) ((<span class="kw">void</span>)<span class="literal">0</span>)</code></div>
-<div class="code-row" data-no="7" id="line-7"><span class="num">7</span><code style="padding-left:2ch;text-indent:-2ch">#endif</code></div>
-<div class="code-row" data-no="8" id="line-8"><span class="num">8</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="9" id="line-9"><span class="num">9</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">signed</span> main() {}</code></div></div>
+<div class="code-row" data-no="1" data-code="#include &lt;bits/stdc++.h&gt;" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch">#include &lt;bits/stdc++.h&gt;</code></div>
+<div class="code-row" data-no="2" data-code="using namespace std;" id="line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">using</span> <span class="kw">namespace</span> std;</code></div>
+<div class="code-row" data-no="3" data-code="#define int long long" id="line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch">#define <span class="kw">int</span> <span class="kw">long</span> <span class="kw">long</span></code></div>
+<div class="code-row" data-no="4" data-code="" id="line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
+<div class="code-row" data-no="5" data-code="#ifndef DEBUG_OUT" id="line-5"><span class="num">5</span><code style="padding-left:2ch;text-indent:-2ch">#ifndef DEBUG_OUT</code></div>
+<div class="code-row" data-no="6" data-code="#define debug(...) ((void)0)" id="line-6"><span class="num">6</span><code style="padding-left:2ch;text-indent:-2ch">#define debug(...) ((<span class="kw">void</span>)<span class="literal">0</span>)</code></div>
+<div class="code-row" data-no="7" data-code="#endif" id="line-7"><span class="num">7</span><code style="padding-left:2ch;text-indent:-2ch">#endif</code></div>
+<div class="code-row" data-no="8" data-code="" id="line-8"><span class="num">8</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
+<div class="code-row" data-no="9" data-code="signed main() {}" id="line-9"><span class="num">9</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">signed</span> main() {}</code></div></div>
 <main id="screen"><div class="screen-layout"><article class="screen-code"></article>
 <aside class="screen-notes" aria-label="説明"></aside></div></main>
 <div id="print-pages" aria-hidden="true"></div><script>
@@ -83,6 +86,29 @@ const source=document.querySelector('#source');
 const groups=Array.from(source.querySelectorAll(':scope > .library-source'));
 if(!groups.length) groups.push(source);
 const blocks=[];
+async function copyCode(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Clipboard access can be denied even in a secure context.
+        }
+    }
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.appendChild(field);
+    try {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        if (active && active.focus) active.focus();
+    }
+}
 screen.replaceChildren();
 groups.forEach((group,index)=>{
 if(index){
@@ -98,6 +124,29 @@ const copy=block.cloneNode(true);
 (block.classList.contains('note')||block.classList.contains('note-start')?notes:code).appendChild(copy);
 }
 screen.appendChild(layout);
+const actions = document.createElement('div');
+actions.className = 'code-actions';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'copy-code';
+button.textContent = 'コピー';
+button.setAttribute('aria-label', group.querySelector('h1').textContent + 'のコードをコピー');
+button.setAttribute('aria-live', 'polite');
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const text = Array.from(group.querySelectorAll('.code-row'), row => row.dataset.code).join('\n');
+        await copyCode(text + '\n');
+        button.textContent = 'コピーしました';
+    } catch (error) {
+        button.textContent = 'コピー失敗';
+    } finally {
+        button.disabled = false;
+        window.setTimeout(() => { button.textContent = 'コピー'; }, 1800);
+    }
+});
+actions.appendChild(button);
+code.insertBefore(actions, code.querySelector('.code-row'));
 });
 function buildPrint(){
 pages.replaceChildren();

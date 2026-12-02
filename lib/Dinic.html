@@ -8,6 +8,9 @@ body{background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,'Yu
 #screen{max-width:1480px;margin:26px auto 60px;padding:0 20px}
 .screen-layout{display:grid;grid-template-columns:minmax(0,65fr) minmax(310px,35fr);align-items:start;background:white;border:1px solid #dce2e9;border-radius:8px;box-shadow:0 7px 28px #26384d0b}
 .screen-code{min-width:0;padding:24px 27px 38px}
+.code-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.copy-code{border:1px solid var(--rule);border-radius:4px;background:white;color:var(--ink);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.copy-code:hover{background:#eef3f8}.copy-code:focus-visible{outline:2px solid #245c88;outline-offset:2px}
 .screen-notes{position:sticky;top:12px;overflow-y:auto;max-height:calc(100vh - 24px);min-width:0;padding:23px 25px 28px;border-left:1px solid var(--rule)}
 .intro{margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid var(--rule)}
 .intro h1{font-size:24px;line-height:1.25;margin:0 0 7px}
@@ -64,60 +67,60 @@ html,body{background:white!important}#screen{display:none!important}
 }
 </style></head>
 <body><div id="source" hidden><header class="intro"><h1>Dinic</h1><p>Dinic法による最大流</p></header>
-<div class="code-row" data-no="1" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> Dinic {</code></div>
-<div class="code-row" data-no="2" id="line-2"><span class="num">2</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">struct</span> E {</code></div>
-<div class="code-row" data-no="3" id="line-3"><span class="num">3</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> to, rev, cap;</code></div>
-<div class="code-row" data-no="4" id="line-4"><span class="num">4</span><code style="padding-left:6ch;text-indent:-2ch">};</code></div>
-<div class="code-row" data-no="5" id="line-5"><span class="num">5</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;vector&lt;E&gt;&gt; e;</code></div>
-<div class="code-row" data-no="6" id="line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; l, it;</code></div>
-<div class="code-row" data-no="7" id="line-7"><span class="num">7</span><code style="padding-left:6ch;text-indent:-2ch">Dinic(<span class="kw">int</span> n) : e(n), l(n), it(n) {}</code></div>
-<div class="code-row" data-no="8" id="line-8"><span class="num">8</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> add_edge(<span class="kw">int</span> u, <span class="kw">int</span> v, <span class="kw">int</span> cap) {</code></div>
-<div class="code-row" data-no="9" id="line-9"><span class="num">9</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (u == v) <span class="kw">return</span> <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="10" id="line-10"><span class="num">10</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> a = e[u].size(), b = e[v].size();</code></div>
-<div class="code-row" data-no="11" id="line-11"><span class="num">11</span><code style="padding-left:10ch;text-indent:-2ch">e[u].push_back({v, b, cap});</code></div>
-<div class="code-row" data-no="12" id="line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">e[v].push_back({u, a, <span class="literal">0</span>});</code></div>
-<div class="code-row" data-no="13" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> <span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="14" id="line-14"><span class="num">14</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="15" id="line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> bfs(<span class="kw">int</span> s, <span class="kw">int</span> t) {</code></div>
-<div class="code-row" data-no="16" id="line-16"><span class="num">16</span><code style="padding-left:10ch;text-indent:-2ch">fill(l.begin(), l.end(), -<span class="literal">1</span>);</code></div>
-<div class="code-row" data-no="17" id="line-17"><span class="num">17</span><code style="padding-left:10ch;text-indent:-2ch">queue&lt;<span class="kw">int</span>&gt; q;</code></div>
-<div class="code-row" data-no="18" id="line-18"><span class="num">18</span><code style="padding-left:10ch;text-indent:-2ch">l[s] = <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="19" id="line-19"><span class="num">19</span><code style="padding-left:10ch;text-indent:-2ch">q.push(s);</code></div>
-<div class="code-row" data-no="20" id="line-20"><span class="num">20</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (!q.empty()) {</code></div>
-<div class="code-row" data-no="21" id="line-21"><span class="num">21</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> v = q.front();</code></div>
-<div class="code-row" data-no="22" id="line-22"><span class="num">22</span><code style="padding-left:14ch;text-indent:-2ch">q.pop();</code></div>
-<div class="code-row" data-no="23" id="line-23"><span class="num">23</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">auto</span>&amp; i : e[v]) {</code></div>
-<div class="code-row" data-no="24" id="line-24"><span class="num">24</span><code style="padding-left:18ch;text-indent:-2ch"><span class="kw">if</span> (i.cap &gt; <span class="literal">0</span> &amp;&amp; l[i.to] == -<span class="literal">1</span>) {</code></div>
-<div class="code-row" data-no="25" id="line-25"><span class="num">25</span><code style="padding-left:22ch;text-indent:-2ch">l[i.to] = l[v] + <span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="26" id="line-26"><span class="num">26</span><code style="padding-left:22ch;text-indent:-2ch">q.push(i.to);</code></div>
-<div class="code-row" data-no="27" id="line-27"><span class="num">27</span><code style="padding-left:18ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="28" id="line-28"><span class="num">28</span><code style="padding-left:14ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="29" id="line-29"><span class="num">29</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="30" id="line-30"><span class="num">30</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> l[t] != -<span class="literal">1</span>;</code></div>
-<div class="code-row" data-no="31" id="line-31"><span class="num">31</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="32" id="line-32"><span class="num">32</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> dfs(<span class="kw">int</span> v, <span class="kw">int</span> t, <span class="kw">int</span> f) {</code></div>
-<div class="code-row" data-no="33" id="line-33"><span class="num">33</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (v == t) <span class="kw">return</span> f;</code></div>
-<div class="code-row" data-no="34" id="line-34"><span class="num">34</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span>&amp; i = it[v]; i &lt; (<span class="kw">int</span>)e[v].size(); i++) {</code></div>
-<div class="code-row" data-no="35" id="line-35"><span class="num">35</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">auto</span>&amp; x = e[v][i];</code></div>
-<div class="code-row" data-no="36" id="line-36"><span class="num">36</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (x.cap == <span class="literal">0</span> || l[x.to] != l[v] + <span class="literal">1</span>) <span class="kw">continue</span>;</code></div>
-<div class="code-row" data-no="37" id="line-37"><span class="num">37</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> d = dfs(x.to, t, min(f, x.cap));</code></div>
-<div class="code-row" data-no="38" id="line-38"><span class="num">38</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (d) {</code></div>
-<div class="code-row" data-no="39" id="line-39"><span class="num">39</span><code style="padding-left:18ch;text-indent:-2ch">x.cap -= d;</code></div>
-<div class="code-row" data-no="40" id="line-40"><span class="num">40</span><code style="padding-left:18ch;text-indent:-2ch">e[x.to][x.rev].cap += d;</code></div>
-<div class="code-row" data-no="41" id="line-41"><span class="num">41</span><code style="padding-left:18ch;text-indent:-2ch"><span class="kw">return</span> d;</code></div>
-<div class="code-row" data-no="42" id="line-42"><span class="num">42</span><code style="padding-left:14ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="43" id="line-43"><span class="num">43</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="44" id="line-44"><span class="num">44</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="45" id="line-45"><span class="num">45</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="46" id="line-46"><span class="num">46</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> max_flow(<span class="kw">int</span> s, <span class="kw">int</span> t) {</code></div>
-<div class="code-row" data-no="47" id="line-47"><span class="num">47</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> ans = <span class="literal">0</span>;</code></div>
-<div class="code-row" data-no="48" id="line-48"><span class="num">48</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (bfs(s, t)) {</code></div>
-<div class="code-row" data-no="49" id="line-49"><span class="num">49</span><code style="padding-left:14ch;text-indent:-2ch">fill(it.begin(), it.end(), <span class="literal">0</span>);</code></div>
-<div class="code-row" data-no="50" id="line-50"><span class="num">50</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">while</span> (<span class="kw">int</span> f = dfs(s, t, INT_MAX)) ans += f;</code></div>
-<div class="code-row" data-no="51" id="line-51"><span class="num">51</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="52" id="line-52"><span class="num">52</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> ans;</code></div>
-<div class="code-row" data-no="53" id="line-53"><span class="num">53</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
-<div class="code-row" data-no="54" id="line-54"><span class="num">54</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
+<div class="code-row" data-no="1" data-code="struct Dinic {" id="line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">struct</span> Dinic {</code></div>
+<div class="code-row" data-no="2" data-code="    struct E {" id="line-2"><span class="num">2</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">struct</span> E {</code></div>
+<div class="code-row" data-no="3" data-code="        int to, rev, cap;" id="line-3"><span class="num">3</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> to, rev, cap;</code></div>
+<div class="code-row" data-no="4" data-code="    };" id="line-4"><span class="num">4</span><code style="padding-left:6ch;text-indent:-2ch">};</code></div>
+<div class="code-row" data-no="5" data-code="    vector&lt;vector&lt;E&gt;&gt; e;" id="line-5"><span class="num">5</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;vector&lt;E&gt;&gt; e;</code></div>
+<div class="code-row" data-no="6" data-code="    vector&lt;int&gt; l, it;" id="line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch">vector&lt;<span class="kw">int</span>&gt; l, it;</code></div>
+<div class="code-row" data-no="7" data-code="    Dinic(int n) : e(n), l(n), it(n) {}" id="line-7"><span class="num">7</span><code style="padding-left:6ch;text-indent:-2ch">Dinic(<span class="kw">int</span> n) : e(n), l(n), it(n) {}</code></div>
+<div class="code-row" data-no="8" data-code="    bool add_edge(int u, int v, int cap) {" id="line-8"><span class="num">8</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> add_edge(<span class="kw">int</span> u, <span class="kw">int</span> v, <span class="kw">int</span> cap) {</code></div>
+<div class="code-row" data-no="9" data-code="        if (u == v) return 0;" id="line-9"><span class="num">9</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (u == v) <span class="kw">return</span> <span class="literal">0</span>;</code></div>
+<div class="code-row" data-no="10" data-code="        int a = e[u].size(), b = e[v].size();" id="line-10"><span class="num">10</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> a = e[u].size(), b = e[v].size();</code></div>
+<div class="code-row" data-no="11" data-code="        e[u].push_back({v, b, cap});" id="line-11"><span class="num">11</span><code style="padding-left:10ch;text-indent:-2ch">e[u].push_back({v, b, cap});</code></div>
+<div class="code-row" data-no="12" data-code="        e[v].push_back({u, a, 0});" id="line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">e[v].push_back({u, a, <span class="literal">0</span>});</code></div>
+<div class="code-row" data-no="13" data-code="        return 1;" id="line-13"><span class="num">13</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> <span class="literal">1</span>;</code></div>
+<div class="code-row" data-no="14" data-code="    }" id="line-14"><span class="num">14</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="15" data-code="    bool bfs(int s, int t) {" id="line-15"><span class="num">15</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">bool</span> bfs(<span class="kw">int</span> s, <span class="kw">int</span> t) {</code></div>
+<div class="code-row" data-no="16" data-code="        fill(l.begin(), l.end(), -1);" id="line-16"><span class="num">16</span><code style="padding-left:10ch;text-indent:-2ch">fill(l.begin(), l.end(), -<span class="literal">1</span>);</code></div>
+<div class="code-row" data-no="17" data-code="        queue&lt;int&gt; q;" id="line-17"><span class="num">17</span><code style="padding-left:10ch;text-indent:-2ch">queue&lt;<span class="kw">int</span>&gt; q;</code></div>
+<div class="code-row" data-no="18" data-code="        l[s] = 0;" id="line-18"><span class="num">18</span><code style="padding-left:10ch;text-indent:-2ch">l[s] = <span class="literal">0</span>;</code></div>
+<div class="code-row" data-no="19" data-code="        q.push(s);" id="line-19"><span class="num">19</span><code style="padding-left:10ch;text-indent:-2ch">q.push(s);</code></div>
+<div class="code-row" data-no="20" data-code="        while (!q.empty()) {" id="line-20"><span class="num">20</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (!q.empty()) {</code></div>
+<div class="code-row" data-no="21" data-code="            int v = q.front();" id="line-21"><span class="num">21</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> v = q.front();</code></div>
+<div class="code-row" data-no="22" data-code="            q.pop();" id="line-22"><span class="num">22</span><code style="padding-left:14ch;text-indent:-2ch">q.pop();</code></div>
+<div class="code-row" data-no="23" data-code="            for (auto&amp; i : e[v]) {" id="line-23"><span class="num">23</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">auto</span>&amp; i : e[v]) {</code></div>
+<div class="code-row" data-no="24" data-code="                if (i.cap &gt; 0 &amp;&amp; l[i.to] == -1) {" id="line-24"><span class="num">24</span><code style="padding-left:18ch;text-indent:-2ch"><span class="kw">if</span> (i.cap &gt; <span class="literal">0</span> &amp;&amp; l[i.to] == -<span class="literal">1</span>) {</code></div>
+<div class="code-row" data-no="25" data-code="                    l[i.to] = l[v] + 1;" id="line-25"><span class="num">25</span><code style="padding-left:22ch;text-indent:-2ch">l[i.to] = l[v] + <span class="literal">1</span>;</code></div>
+<div class="code-row" data-no="26" data-code="                    q.push(i.to);" id="line-26"><span class="num">26</span><code style="padding-left:22ch;text-indent:-2ch">q.push(i.to);</code></div>
+<div class="code-row" data-no="27" data-code="                }" id="line-27"><span class="num">27</span><code style="padding-left:18ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="28" data-code="            }" id="line-28"><span class="num">28</span><code style="padding-left:14ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="29" data-code="        }" id="line-29"><span class="num">29</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="30" data-code="        return l[t] != -1;" id="line-30"><span class="num">30</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> l[t] != -<span class="literal">1</span>;</code></div>
+<div class="code-row" data-no="31" data-code="    }" id="line-31"><span class="num">31</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="32" data-code="    int dfs(int v, int t, int f) {" id="line-32"><span class="num">32</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> dfs(<span class="kw">int</span> v, <span class="kw">int</span> t, <span class="kw">int</span> f) {</code></div>
+<div class="code-row" data-no="33" data-code="        if (v == t) return f;" id="line-33"><span class="num">33</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">if</span> (v == t) <span class="kw">return</span> f;</code></div>
+<div class="code-row" data-no="34" data-code="        for (int&amp; i = it[v]; i &lt; (int)e[v].size(); i++) {" id="line-34"><span class="num">34</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">for</span> (<span class="kw">int</span>&amp; i = it[v]; i &lt; (<span class="kw">int</span>)e[v].size(); i++) {</code></div>
+<div class="code-row" data-no="35" data-code="            auto&amp; x = e[v][i];" id="line-35"><span class="num">35</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">auto</span>&amp; x = e[v][i];</code></div>
+<div class="code-row" data-no="36" data-code="            if (x.cap == 0 || l[x.to] != l[v] + 1) continue;" id="line-36"><span class="num">36</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (x.cap == <span class="literal">0</span> || l[x.to] != l[v] + <span class="literal">1</span>) <span class="kw">continue</span>;</code></div>
+<div class="code-row" data-no="37" data-code="            int d = dfs(x.to, t, min(f, x.cap));" id="line-37"><span class="num">37</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">int</span> d = dfs(x.to, t, min(f, x.cap));</code></div>
+<div class="code-row" data-no="38" data-code="            if (d) {" id="line-38"><span class="num">38</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">if</span> (d) {</code></div>
+<div class="code-row" data-no="39" data-code="                x.cap -= d;" id="line-39"><span class="num">39</span><code style="padding-left:18ch;text-indent:-2ch">x.cap -= d;</code></div>
+<div class="code-row" data-no="40" data-code="                e[x.to][x.rev].cap += d;" id="line-40"><span class="num">40</span><code style="padding-left:18ch;text-indent:-2ch">e[x.to][x.rev].cap += d;</code></div>
+<div class="code-row" data-no="41" data-code="                return d;" id="line-41"><span class="num">41</span><code style="padding-left:18ch;text-indent:-2ch"><span class="kw">return</span> d;</code></div>
+<div class="code-row" data-no="42" data-code="            }" id="line-42"><span class="num">42</span><code style="padding-left:14ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="43" data-code="        }" id="line-43"><span class="num">43</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="44" data-code="        return 0;" id="line-44"><span class="num">44</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> <span class="literal">0</span>;</code></div>
+<div class="code-row" data-no="45" data-code="    }" id="line-45"><span class="num">45</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="46" data-code="    int max_flow(int s, int t) {" id="line-46"><span class="num">46</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">int</span> max_flow(<span class="kw">int</span> s, <span class="kw">int</span> t) {</code></div>
+<div class="code-row" data-no="47" data-code="        int ans = 0;" id="line-47"><span class="num">47</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">int</span> ans = <span class="literal">0</span>;</code></div>
+<div class="code-row" data-no="48" data-code="        while (bfs(s, t)) {" id="line-48"><span class="num">48</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">while</span> (bfs(s, t)) {</code></div>
+<div class="code-row" data-no="49" data-code="            fill(it.begin(), it.end(), 0);" id="line-49"><span class="num">49</span><code style="padding-left:14ch;text-indent:-2ch">fill(it.begin(), it.end(), <span class="literal">0</span>);</code></div>
+<div class="code-row" data-no="50" data-code="            while (int f = dfs(s, t, INT_MAX)) ans += f;" id="line-50"><span class="num">50</span><code style="padding-left:14ch;text-indent:-2ch"><span class="kw">while</span> (<span class="kw">int</span> f = dfs(s, t, INT_MAX)) ans += f;</code></div>
+<div class="code-row" data-no="51" data-code="        }" id="line-51"><span class="num">51</span><code style="padding-left:10ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="52" data-code="        return ans;" id="line-52"><span class="num">52</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> ans;</code></div>
+<div class="code-row" data-no="53" data-code="    }" id="line-53"><span class="num">53</span><code style="padding-left:6ch;text-indent:-2ch">}</code></div>
+<div class="code-row" data-no="54" data-code="};" id="line-54"><span class="num">54</span><code style="padding-left:2ch;text-indent:-2ch">};</code></div>
 <div class="note-start"><h2>説明</h2></div>
 <section class="note"><div class="target"><a class="ref" href="#line-8">8</a><code><span class="kw">bool</span> add_edge(<span class="kw">int</span> u, <span class="kw">int</span> v, <span class="kw">int</span> cap) {</code></div><div class="description"><p class="meta expl">uからvへの容量capの有向辺を追加する。自己ループは追加せずfalseを返す</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#line-46">46</a><code><span class="kw">int</span> max_flow(<span class="kw">int</span> s, <span class="kw">int</span> t) {</code></div><div class="description"><p class="meta expl">sからtへの追加の最大流量を返す。sとtは異なる頂点とし、容量と流量はintの範囲内とする</p><p class="meta comp">計算量 O(V^2 E)</p></div></section></div>
@@ -131,6 +134,29 @@ const source=document.querySelector('#source');
 const groups=Array.from(source.querySelectorAll(':scope > .library-source'));
 if(!groups.length) groups.push(source);
 const blocks=[];
+async function copyCode(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Clipboard access can be denied even in a secure context.
+        }
+    }
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.appendChild(field);
+    try {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        if (active && active.focus) active.focus();
+    }
+}
 screen.replaceChildren();
 groups.forEach((group,index)=>{
 if(index){
@@ -146,6 +172,29 @@ const copy=block.cloneNode(true);
 (block.classList.contains('note')||block.classList.contains('note-start')?notes:code).appendChild(copy);
 }
 screen.appendChild(layout);
+const actions = document.createElement('div');
+actions.className = 'code-actions';
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'copy-code';
+button.textContent = 'コピー';
+button.setAttribute('aria-label', group.querySelector('h1').textContent + 'のコードをコピー');
+button.setAttribute('aria-live', 'polite');
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const text = Array.from(group.querySelectorAll('.code-row'), row => row.dataset.code).join('\n');
+        await copyCode(text + '\n');
+        button.textContent = 'コピーしました';
+    } catch (error) {
+        button.textContent = 'コピー失敗';
+    } finally {
+        button.disabled = false;
+        window.setTimeout(() => { button.textContent = 'コピー'; }, 1800);
+    }
+});
+actions.appendChild(button);
+code.insertBefore(actions, code.querySelector('.code-row'));
 });
 function buildPrint(){
 pages.replaceChildren();
