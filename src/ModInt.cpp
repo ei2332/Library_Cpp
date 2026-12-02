@@ -1,12 +1,14 @@
 //// @url https://github.com/ei2332/Library_Cpp/blob/main/src/ModInt.cpp
 //// @name ModInt
 //// @expl 固定法の剰余整数、CRT、組合せ計算
+//// @shade crt
+//// @shade comb
 //// @check https://judge.yosupo.jp/problem/matrix_det include check_det
 //// @check https://judge.yosupo.jp/problem/matrix_det no_macro check_det
 //// @check https://judge.yosupo.jp/problem/number_of_subsequences include check_subseq
 //// @check https://judge.yosupo.jp/problem/number_of_subsequences no_macro check_subseq
-//// @check https://judge.yosupo.jp/problem/many_aplusb include check_crt
-//// @check https://judge.yosupo.jp/problem/many_aplusb no_macro check_crt
+//// @check https://judge.yosupo.jp/problem/many_aplusb include crt check_crt
+//// @check https://judge.yosupo.jp/problem/many_aplusb no_macro crt check_crt
 //// ! include
 #include <bits/stdc++.h>
 using namespace std;
@@ -78,10 +80,11 @@ struct mint {
     }
 };
 
+//// ! crt
+template <int P, int Q>
 //// expl a ≡ x (mod P), a ≡ y (mod Q) を統合する
 //// text 解なしなら-1。結果は[0,lcm(P,Q))に正規化
 //// comp O(log min(P,Q))
-template <int P, int Q>
 ll crt(mint<P> x, mint<Q> y) {
     auto [g, inv] = mint<P>(Q).inv_gcd();
     int d = x.v - y.v, p = P / g;
@@ -91,6 +94,9 @@ ll crt(mint<P> x, mint<Q> y) {
     return y.v + ll(t) * inv % p * Q;
 }
 
+//// end
+
+//// ! comb
 //// text 階乗が可逆である範囲を前計算する
 //// text 素数MODの場合、前計算上限N < MOD
 struct Comb {
@@ -127,6 +133,8 @@ struct Comb {
         return C(n + r - 1, r);
     }
 };
+
+//// end
 
 //// ! check_det
 signed main() {

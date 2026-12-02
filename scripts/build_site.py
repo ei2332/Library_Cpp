@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "src"
 PARSER = ROOT / "scripts" / "libparser.py"
 EXTENSIONS = {".cpp", ".hpp", ".h", ".cc", ".cxx"}
+ALL_EXCLUDED = {"base.cpp", "debug.cpp", "debug.hpp"}
 
 
 def parse(source: bytes, option: str) -> str:
@@ -36,7 +37,8 @@ def build(output: Path) -> int:
         source = path.read_bytes()
         metadata = json.loads(parse(source, "--metadata"))
         rendered = parse(source, "--html")
-        rendered_pages.append(rendered)
+        if relative.as_posix() not in ALL_EXCLUDED:
+            rendered_pages.append(rendered)
         target = output / "lib" / relative.with_suffix(".html")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(rendered, encoding="utf-8")
