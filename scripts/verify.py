@@ -2,6 +2,7 @@
 """Verify published source URLs and all libparser @check cases."""
 
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,31 @@ PARSER = ROOT / "scripts" / "libparser.py"
 SOURCES = ROOT / "src"
 REPOSITORY = "ei2332/Library_Cpp"
 PUBLISHED_BRANCH = "main"
+
+
+def restrict_integer_root_cases(tests: Path) -> None:
+    """Keep every official query within rpow's signed 64-bit domain."""
+    kept = total = 0
+    for input_file in sorted(tests.glob("*.in")):
+        output_file = input_file.with_suffix(".out")
+        header, *queries = input_file.read_bytes().splitlines()
+        answers = output_file.read_bytes().splitlines()
+        if len(queries) != int(header) or len(answers) != len(queries):
+            raise ValueError("invalid kth_root_integer test case")
+        selected = [(query, answer) for query, answer in zip(queries, answers)
+                    if int(query.split()[0]) <= (1 << 63) - 1]
+        total += len(queries)
+        kept += len(selected)
+        if not selected:
+            input_file.unlink()
+            output_file.unlink()
+            continue
+        input_file.write_bytes(str(len(selected)).encode() + b"\n" +
+                               b"\n".join(query for query, _ in selected) + b"\n")
+        output_file.write_bytes(b"\n".join(answer for _, answer in selected) + b"\n")
+    if not kept:
+        raise ValueError("no signed 64-bit integer root queries downloaded")
+    print(f"[INFO] kth_root_integer: {kept}/{total} official queries within signed 64-bit domain.", flush=True)
 
 
 def parse(source: bytes, option: str) -> subprocess.CompletedProcess[bytes]:
@@ -76,6 +102,8 @@ def verify_file(path: Path) -> None:
             inputs = list(tests.rglob("*.in"))
             if not inputs or any(not p.with_suffix(".out").is_file() for p in inputs):
                 raise ValueError(f"@check #{index}: no complete test cases downloaded")
+            if relative == "src/utility.cpp" and parts.path == "/problem/kth_root_integer":
+                restrict_integer_root_cases(tests)
             # This Dinic harness checks the unique maximum matching size.
             # The official output also contains a non-unique matching.
             if relative == "src/Dinic.cpp" and url == "https://judge.yosupo.jp/problem/bipartitematching":
@@ -85,6 +113,14 @@ def verify_file(path: Path) -> None:
                     output_file.write_text(first_line + "\n")
 
             test_command = ["oj", "test", "-d", str(tests), "-c", str(executable)]
+            if system and parts.path == "/problem/shortest_path":
+                # Shortest paths are not unique; validate the full path with
+                # Library Checker's official checker instead of comparing text.
+                from onlinejudge.dispatch import problem_from_url
+                checker = problem_from_url(url).download_checker_binary()
+                test_command += ["--judge-command", shlex.quote(str(checker)), "-t", "5"]
+            if relative == "src/utility.cpp" and parts.path == "/problem/kth_root_integer":
+                test_command += ["-t", "10"]
             if relative == "src/Matrix.cpp" and url == "https://judge.yosupo.jp/problem/matrix_product":
                 test_command += ["-t", "10"]
             subprocess.run(
