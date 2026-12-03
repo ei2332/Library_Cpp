@@ -158,6 +158,60 @@ class HtmlTests(unittest.TestCase):
             self.assertIn('href="lib/base.html"', index)
             self.assertIn('href="lib/debug.html"', index)
 
+    def test_tool_metadata_and_copy_source_without_execution(self):
+        sys.path.insert(0, str(PARSER.parent))
+        from build_site import render_tool
+        source = ("# @name Tool's name\n# @expl 説明 & 概要\n"
+                  "# @check https://example.invalid/not-executed\n"
+                  "raise RuntimeError('must not execute')\n"
+                  "# @name This is an ordinary comment after code\n")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sample.py"
+            path.write_text(source, encoding="utf-8")
+            metadata, html = render_tool(path)
+        self.assertEqual(metadata, {"name": "Tool's name", "description": "説明 & 概要"})
+        self.assertNotIn('data-code="# @name Tool', html)
+        self.assertNotIn('data-code="# @expl', html)
+        self.assertIn('data-code="# @check https://example.invalid/not-executed"', html)
+        self.assertIn('data-code="# @name This is an ordinary comment after code"', html)
+        self.assertIn("must not execute", html)
+
+    def test_tool_without_metadata_and_python_highlighting(self):
+        sys.path.insert(0, str(PARSER.parent))
+        from build_site import render_tool
+        from print_html import highlight
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plain.py"
+            path.write_text('from math import isqrt\nx = 8 // 2  # note\n', encoding="utf-8")
+            metadata, html = render_tool(path)
+        self.assertEqual(metadata, {"name": "plain", "description": ""})
+        self.assertIn('<span class="kw">from</span>', html)
+        self.assertIn('<span class="comment"># note</span>', html)
+        self.assertNotIn('<span class="comment">//', html)
+        self.assertIn('data-code="x = 8 // 2  # note"', html)
+        self.assertIn('class="str">&quot;# string&quot;</span>', highlight('"# string"', "python"))
+
+    def test_build_includes_tools_in_index_all_and_individual_pages(self):
+        sys.path.insert(0, str(PARSER.parent))
+        import build_site
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources, tools, output = root / "src", root / "tools", root / "dist"
+            sources.mkdir()
+            tools.mkdir()
+            (sources / "same.cpp").write_text('//// @name Cpp\nint x;\n', encoding="utf-8")
+            (tools / "same.py").write_text('# @name Python\nraise RuntimeError()\n', encoding="utf-8")
+            with patch.object(build_site, "SOURCES", sources), patch.object(build_site, "TOOLS", tools):
+                self.assertEqual(build_site.build(output), 2)
+            self.assertTrue((output / "lib/same.html").exists())
+            self.assertTrue((output / "tools/same.html").exists())
+            self.assertIn('href="tools/same.html"', (output / "index.html").read_text())
+            all_html = (output / "all.html").read_text()
+            self.assertIn("<h1>Cpp</h1>", all_html)
+            self.assertIn("<h1>Python</h1>", all_html)
+            self.assertEqual(all_html.count('class="library-source"'), 2)
+
     def test_cpp_legacy_outputs(self):
         r = cli(SOURCE, "-s", "include")
         self.assertEqual(r.returncode, 0, r.stderr)

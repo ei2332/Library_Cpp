@@ -1,6 +1,7 @@
 """Render libparser's parsed lines as a self-contained printable HTML page."""
 
 from html import escape
+import keyword
 import re
 
 # Lexical highlighting only; no understanding of C++ semantics.
@@ -10,6 +11,11 @@ TOKENS = re.compile(
     r'const|constexpr|static|void|bool|int|long|short|unsigned|signed|auto|'
     r'public|private|protected|friend|operator|true|false|namespace|new|delete)\b'
     r'|\b(?:0x[0-9a-fA-F]+|[0-9]+(?:[uUlL]+)?)\b'
+)
+PY_TOKENS = re.compile(
+    r'#[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
+    r'|\b(?:' + '|'.join(keyword.kwlist) + r')\b'
+    r'|\b(?:0x[0-9a-fA-F]+|[0-9]+)\b'
 )
 
 CSS = r"""
@@ -175,12 +181,14 @@ window.addEventListener('beforeprint',buildPrint);
 """
 
 
-def highlight(line):
+def highlight(line, language="cpp"):
     out, pos = [], 0
-    for m in TOKENS.finditer(line):
+    tokens = PY_TOKENS if language == "python" else TOKENS
+    comments = ('#',) if language == "python" else ('//', '/*')
+    for m in tokens.finditer(line):
         out.append(escape(line[pos:m.start()]))
         token = m.group()
-        if token.startswith(('//', '/*')):
+        if token.startswith(comments):
             cls = 'comment'
         elif token.startswith(('"', "'")):
             cls = 'str'
@@ -212,7 +220,7 @@ def visible_items(items, shaded_scopes):
     return out
 
 
-def render(name, description, items, shaded_scopes):
+def render(name, description, items, shaded_scopes, language="cpp"):
     blocks = [f'<header class="intro"><h1>{escape(name)}</h1>'
               + (f'<p>{escape(description)}</p>' if description else '') + '</header>']
     notes = []
@@ -229,10 +237,10 @@ def render(name, description, items, shaded_scopes):
         spacing = f'padding-left:{indent+2}ch;text-indent:-2ch'
         cls = ' shaded' if shaded else ''
         blocks.append(f'<div class="code-row{cls}" data-no="{number}" data-code="{escape(value, quote=True)}" id="line-{number}">'
-                      f'<span class="num">{number}</span><code style="{spacing}">{highlight(line)}</code></div>')
+                      f'<span class="num">{number}</span><code style="{spacing}">{highlight(line, language)}</code></div>')
         if pending:
             note = [f'<section class="note"><div class="target"><a class="ref" href="#line-{number}">{number}</a>'
-                    f'<code>{highlight(line)}</code></div><div class="description">']
+                    f'<code>{highlight(line, language)}</code></div><div class="description">']
             for tag, text in pending:
                 detail = '計算量 ' + text if tag == 'comp' else text
                 note.append(f'<p class="meta {tag}">{escape(detail)}</p>')
