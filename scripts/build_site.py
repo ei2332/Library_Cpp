@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the print HTML pages and library index using libparser.py."""
+"""Build printable HTML for C++ libraries and standalone tools."""
 
 import argparse
 from html import escape
@@ -8,10 +8,11 @@ from pathlib import Path
 import subprocess
 import sys
 
-from print_html import render_all
+from print_html import render, render_all
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "src"
+TOOLS = ROOT / "tools"
 PARSER = ROOT / "scripts" / "libparser.py"
 EXTENSIONS = {".cpp", ".hpp", ".h", ".cc", ".cxx"}
 ALL_EXCLUDED = {"base.cpp", "debug.cpp", "debug.hpp"}
@@ -25,6 +26,22 @@ def parse(source: bytes, option: str) -> str:
     if result.returncode:
         raise RuntimeError(result.stderr.decode("utf-8", errors="replace").strip())
     return result.stdout.decode("utf-8")
+
+
+def render_tool(path: Path) -> tuple[dict, str]:
+    metadata = {"name": path.stem, "description": ""}
+    items = []
+    header = True
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if header and line.startswith("# @name "):
+            metadata["name"] = line[len("# @name "):].strip()
+        elif header and line.startswith("# @expl "):
+            metadata["description"] = line[len("# @expl "):].strip()
+        else:
+            items.append((None, "code", line))
+        if line.strip() and not line.startswith("#"):
+            header = False
+    return metadata, render(metadata["name"], metadata["description"], items, [], language="python")
 
 
 def build(output: Path) -> int:
@@ -44,6 +61,16 @@ def build(output: Path) -> int:
         target.write_text(rendered, encoding="utf-8")
         entries.append((metadata["name"], metadata["description"], target.relative_to(output).as_posix()))
         print(f"[HTML] {relative} -> {target.relative_to(output)}", flush=True)
+
+    for path in sorted(TOOLS.rglob("*.py")):
+        relative = path.relative_to(TOOLS)
+        metadata, rendered = render_tool(path)
+        rendered_pages.append(rendered)
+        target = output / "tools" / relative.with_suffix(".html")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(rendered, encoding="utf-8")
+        entries.append((metadata["name"], metadata["description"], target.relative_to(output).as_posix()))
+        print(f"[HTML] tools/{relative} -> {target.relative_to(output)}", flush=True)
 
     entries.sort(key=lambda item: (item[0].casefold(), item[2]))
     (output / "all.html").write_text(render_all(rendered_pages), encoding="utf-8")
