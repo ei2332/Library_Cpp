@@ -692,30 +692,6 @@ html,body{background:white!important}#screen{display:none!important}
 <div class="note-start"><h2>説明</h2></div>
 <section class="note"><div class="target"><a class="ref" href="#lib12-line-2">2</a><code>ll rpow(ll a, ll n) {</code></div><div class="description"><p class="meta expl">floor(a^(1/n))を返す。0≤a≤LLONG_MAX、1≤n≤LLONG_MAX。</p><p class="meta text">浮動小数点の近似値を整数の除算で補正する。</p></div></section>
 <section class="note"><div class="target"><a class="ref" href="#lib12-line-18">18</a><code><span class="kw">signed</span> main() {</code></div><div class="description"><p class="meta expl">Library Checker Shortest Pathの入出力を含むダイクストラ法の実装例。</p><p class="meta text">非負重みの有向グラフ。edgeは{行き先,重み}、pqは{距離,頂点}。距離と辺重みの和はlong longの範囲内とする。</p><p class="meta comp">計算量 O((N+M)log(M+1))時間、O(N+M)空間。</p></div></section>
-</section>
-<section class="library-source">
-<header class="intro"><h1>Rational Reconstruction</h1><p>mod値から小さい分子・分母の既約分数を復元する。見つからなければNone。</p></header>
-<div class="code-row" data-no="1" data-code="from math import gcd, isqrt" id="lib13-line-1"><span class="num">1</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">from</span> math <span class="kw">import</span> gcd, isqrt</code></div>
-<div class="code-row" data-no="2" data-code="" id="lib13-line-2"><span class="num">2</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="3" data-code="" id="lib13-line-3"><span class="num">3</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="4" data-code="# m &gt;= 3。分子の絶対値・正の分母がともにsqrt((m-1)/2)以下の候補を探す。" id="lib13-line-4"><span class="num">4</span><code style="padding-left:2ch;text-indent:-2ch"><span class="comment"># m &gt;= 3。分子の絶対値・正の分母がともにsqrt((m-1)/2)以下の候補を探す。</span></code></div>
-<div class="code-row" data-no="5" data-code="def restore(x, m=998244353):" id="lib13-line-5"><span class="num">5</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">def</span> restore(x, m=<span class="literal">998244353</span>):</code></div>
-<div class="code-row" data-no="6" data-code="    b = isqrt((m - 1) // 2)" id="lib13-line-6"><span class="num">6</span><code style="padding-left:6ch;text-indent:-2ch">b = isqrt((m - <span class="literal">1</span>) // <span class="literal">2</span>)</code></div>
-<div class="code-row" data-no="7" data-code="    a, r, c, d = m, x % m, 0, 1" id="lib13-line-7"><span class="num">7</span><code style="padding-left:6ch;text-indent:-2ch">a, r, c, d = m, x % m, <span class="literal">0</span>, <span class="literal">1</span></code></div>
-<div class="code-row" data-no="8" data-code="    while r &gt; b:" id="lib13-line-8"><span class="num">8</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">while</span> r &gt; b:</code></div>
-<div class="code-row" data-no="9" data-code="        q = a // r" id="lib13-line-9"><span class="num">9</span><code style="padding-left:10ch;text-indent:-2ch">q = a // r</code></div>
-<div class="code-row" data-no="10" data-code="        a, r, c, d = r, a - q * r, d, c - q * d" id="lib13-line-10"><span class="num">10</span><code style="padding-left:10ch;text-indent:-2ch">a, r, c, d = r, a - q * r, d, c - q * d</code></div>
-<div class="code-row" data-no="11" data-code="    if d &lt; 0:" id="lib13-line-11"><span class="num">11</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> d &lt; <span class="literal">0</span>:</code></div>
-<div class="code-row" data-no="12" data-code="        r, d = -r, -d" id="lib13-line-12"><span class="num">12</span><code style="padding-left:10ch;text-indent:-2ch">r, d = -r, -d</code></div>
-<div class="code-row" data-no="13" data-code="    if 0 &lt; d &lt;= b and gcd(r, d) == 1:" id="lib13-line-13"><span class="num">13</span><code style="padding-left:6ch;text-indent:-2ch"><span class="kw">if</span> <span class="literal">0</span> &lt; d &lt;= b <span class="kw">and</span> gcd(r, d) == <span class="literal">1</span>:</code></div>
-<div class="code-row" data-no="14" data-code="        return r, d" id="lib13-line-14"><span class="num">14</span><code style="padding-left:10ch;text-indent:-2ch"><span class="kw">return</span> r, d</code></div>
-<div class="code-row" data-no="15" data-code="" id="lib13-line-15"><span class="num">15</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="16" data-code="" id="lib13-line-16"><span class="num">16</span><code style="padding-left:2ch;text-indent:-2ch"></code></div>
-<div class="code-row" data-no="17" data-code="if __name__ == &quot;__main__&quot;:" id="lib13-line-17"><span class="num">17</span><code style="padding-left:2ch;text-indent:-2ch"><span class="kw">if</span> __name__ == <span class="str">&quot;__main__&quot;</span>:</code></div>
-<div class="code-row" data-no="18" data-code="    # 入力: mod値 [法]。法を省略すると998244353。" id="lib13-line-18"><span class="num">18</span><code style="padding-left:6ch;text-indent:-2ch"><span class="comment"># 入力: mod値 [法]。法を省略すると998244353。</span></code></div>
-<div class="code-row" data-no="19" data-code="    x, *m = map(int, input().split())" id="lib13-line-19"><span class="num">19</span><code style="padding-left:6ch;text-indent:-2ch">x, *m = map(int, input().split())</code></div>
-<div class="code-row" data-no="20" data-code="    ans = restore(x, *m)" id="lib13-line-20"><span class="num">20</span><code style="padding-left:6ch;text-indent:-2ch">ans = restore(x, *m)</code></div>
-<div class="code-row" data-no="21" data-code="    print(&quot;None&quot; if ans is None else f&quot;{ans[0]}/{ans[1]}&quot;)" id="lib13-line-21"><span class="num">21</span><code style="padding-left:6ch;text-indent:-2ch">print(<span class="str">&quot;None&quot;</span> <span class="kw">if</span> ans <span class="kw">is</span> <span class="kw">None</span> <span class="kw">else</span> f<span class="str">&quot;{ans[0]}/{ans[1]}&quot;</span>)</code></div>
 </section></div>
 <main id="screen"><div class="screen-layout"><article class="screen-code"></article>
 <aside class="screen-notes" aria-label="説明"></aside></div></main>
